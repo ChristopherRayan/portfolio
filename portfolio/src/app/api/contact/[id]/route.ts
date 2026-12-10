@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Contact from '@/models/Contact';
-import { auth } from '@/lib/auth';
+import { currentSession as auth } from '@/lib/auth';
 
 export async function PATCH(
   req: NextRequest,
@@ -13,8 +13,8 @@ export async function PATCH(
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  await dbConnect();
   try {
+    await dbConnect();
     const { read } = await req.json();
     const contact = await Contact.findByIdAndUpdate(
       id,
@@ -42,8 +42,8 @@ export async function DELETE(
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  await dbConnect();
   try {
+    await dbConnect();
     const contact = await Contact.findByIdAndDelete(id);
     if (!contact) {
       return NextResponse.json({ error: 'Message not found' }, { status: 404 });

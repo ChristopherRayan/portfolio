@@ -5,7 +5,6 @@ import { BubbleMenu } from '@tiptap/react/menus';
 import StarterKit from '@tiptap/starter-kit';
 import ImageResize from 'tiptap-extension-resize-image';
 import Link from '@tiptap/extension-link';
-import BubbleMenuExtension from '@tiptap/extension-bubble-menu';
 import Placeholder from '@tiptap/extension-placeholder';
 import { 
   Bold, 
@@ -38,11 +37,11 @@ interface EditorProps {
 export function Editor({ value, onChange, placeholder }: EditorProps) {
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const BubbleMenuAny = BubbleMenu as any;
+
 
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({ link: false }),
       ImageResize.configure({
         HTMLAttributes: {
           class: 'rounded-lg transition-all duration-300',
@@ -54,7 +53,6 @@ export function Editor({ value, onChange, placeholder }: EditorProps) {
           class: 'text-primary underline cursor-pointer',
         },
       }),
-      BubbleMenuExtension,
       Placeholder.configure({
         placeholder: placeholder || 'Write something amazing...',
       }),
@@ -78,6 +76,7 @@ export function Editor({ value, onChange, placeholder }: EditorProps) {
     setIsUploading(true);
     const formData = new FormData();
     formData.append('file', file);
+    formData.append('purpose', 'media');
 
     try {
       const res = await fetch('/api/upload', {
@@ -105,10 +104,10 @@ export function Editor({ value, onChange, placeholder }: EditorProps) {
     <div className="space-y-4">
       {/* Bubble Menu for Images */}
       {editor && (
-        <BubbleMenuAny
+        <BubbleMenu
           editor={editor} 
-          shouldShow={({ editor }: { editor: any }) => editor.isActive('image')}
-          tippyoptions={{ duration: 100 } as any}
+          shouldShow={({ editor }) => editor.isActive('image')}
+          options={{ placement: 'top' }}
           className="flex items-center gap-1 p-2 bg-popover border border-border rounded-xl shadow-2xl animate-in zoom-in-95 duration-200"
         >
           <Button
@@ -151,7 +150,7 @@ export function Editor({ value, onChange, placeholder }: EditorProps) {
           >
             <Maximize className="h-4 w-4" />
           </Button>
-        </BubbleMenuAny>
+        </BubbleMenu>
       )}
 
       <div className="flex flex-wrap gap-1.5 p-2 bg-muted/30 rounded-xl border border-border/50 backdrop-blur-sm sticky top-0 z-10">

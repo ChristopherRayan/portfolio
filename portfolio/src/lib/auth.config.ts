@@ -10,11 +10,9 @@ export const authConfig = {
       const isLoggedIn = !!auth?.user;
       const isOnAdmin = nextUrl.pathname.startsWith('/admin');
       
-      console.log(`🛡️ [Middleware] Path: ${nextUrl.pathname}, LoggedIn: ${isLoggedIn}`);
 
       if (isOnAdmin) {
         if (isLoggedIn) return true;
-        console.log('⛔ [Middleware] Unauthorized admin access - Requesting Redirect');
         return false; // Redirect unauthenticated users to login page
       }
       return true;

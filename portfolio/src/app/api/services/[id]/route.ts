@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@/lib/auth';
+import { currentSession as auth } from '@/lib/auth';
 import { dbConnect } from '@/lib/db';
 import Service from '@/models/Service';
 import { revalidatePath } from 'next/cache';
-import { logAudit } from '@/lib/audit';
 
 // GET /api/services/[id] - Get single service
 export async function GET(
@@ -63,14 +62,6 @@ export async function PUT(
       );
     }
 
-    // Log the audit event
-    await logAudit({
-      action: 'UPDATE',
-      entity: 'SERVICE',
-      entityId: service._id.toString(),
-      details: `Updated service: ${service.title}`,
-      performedBy: session.user.email || 'Admin'
-    });
     
     revalidatePath('/services');
     revalidatePath('/');
@@ -107,14 +98,6 @@ export async function DELETE(
       );
     }
 
-    // Log the audit event
-    await logAudit({
-      action: 'DELETE',
-      entity: 'SERVICE',
-      entityId: id,
-      details: `Deleted service: ${service.title}`,
-      performedBy: session.user.email || 'Admin'
-    });
     
     revalidatePath('/services');
     revalidatePath('/');

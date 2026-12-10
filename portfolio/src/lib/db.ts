@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const MONGODB_URI = process.env.MONGODB_URI;
 
 // Simplified caching for cross-bundler compatibility
-const globalAny: any = global;
+const globalAny = globalThis as typeof globalThis & { _mongoose?: { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null } };
 
 if (!globalAny._mongoose) {
   globalAny._mongoose = { conn: null, promise: null };
@@ -26,6 +26,8 @@ export async function dbConnect(uri?: string) {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
     };
 
     cached.promise = mongoose.connect(connectionUri, opts).then((m) => m);

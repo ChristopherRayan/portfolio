@@ -22,6 +22,7 @@ export function FileUpload({ value, onChange, onRemove }: FileUploadProps) {
     setIsUploading(true);
     const formData = new FormData();
     formData.append('file', file);
+    formData.append('purpose', 'media');
 
     try {
       const res = await fetch('/api/upload', {

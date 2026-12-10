@@ -46,23 +46,23 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
 
-    const result = await signIn('credentials', {
-      email: values.email,
-      password: values.password,
-      redirect: false,
-    });
-
-    if (result?.error) {
-      setError('Invalid email or password');
+    try {
+      const result = await signIn('credentials', { ...values, redirect: false });
+      if (result?.error || !result?.ok) {
+        setError('Unable to sign in. Check your credentials and try again.');
+      } else {
+        router.push('/admin');
+        router.refresh();
+      }
+    } catch {
+      setError('Sign-in is temporarily unavailable. Please try again later.');
+    } finally {
       setLoading(false);
-    } else {
-      router.push('/admin');
-      router.refresh(); // Ensure auth state updates
     }
   }
 
   return (
-    <div className="flex h-screen items-center justify-center bg-gray-50 dark:bg-black">
+    <div className="flex min-h-svh items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl text-center">Admin Login</CardTitle>
@@ -80,7 +80,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="admin@example.com" {...field} />
+                      <Input type="email" autoComplete="username" placeholder="admin@example.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -93,7 +93,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Password</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••" {...field} />
+                      <Input type="password" autoComplete="current-password" placeholder="••••••" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

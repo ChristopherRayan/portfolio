@@ -136,12 +136,12 @@ export default function SkillsPage() {
                     <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This will permanently delete the skill "{skill.name}".
+                            This will permanently delete the skill &quot;{skill.name}&quot;.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => deleteMutation.mutate(skill._id as string)}>
+                        <AlertDialogAction onClick={() => deleteMutation.mutate(String(skill._id))}>
                             Delete
                         </AlertDialogAction>
                     </AlertDialogFooter>
@@ -165,7 +165,7 @@ export default function SkillsPage() {
               isLoading={createMutation.isPending || updateMutation.isPending}
               onSubmit={(data) => {
                 if (editingSkill) {
-                  updateMutation.mutate({ id: editingSkill._id as string, data });
+                  updateMutation.mutate({ id: String(editingSkill._id), data });
                 } else {
                   createMutation.mutate(data);
                 }

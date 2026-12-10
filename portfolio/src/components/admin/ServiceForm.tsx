@@ -362,7 +362,7 @@ export function ServiceForm({ initialData, onSubmit, isLoading, onCancel }: Serv
           <Button 
             type="submit" 
             disabled={isLoading}
-            className="min-w-[150px] bg-yellow-400 hover:bg-yellow-500 text-black font-bold"
+            className="min-w-[150px] bg-primary hover:bg-primary/90 text-primary-foreground font-bold"
           >
             {isLoading ? 'Saving...' : initialData ? 'Update Service' : 'Create Service'}
           </Button>

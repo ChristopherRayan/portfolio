@@ -1,17 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FolderKanban, Wrench, FileText, Mail, Briefcase } from 'lucide-react';
 
 export default function AdminDashboard() {
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const { data: projects = [] } = useQuery({ 
       queryKey: ['projects'], 
       queryFn: () => fetch('/api/projects').then(res => res.ok ? res.json() : []) 
@@ -39,48 +32,36 @@ export default function AdminDashboard() {
   const stats = [
     {
       title: 'Total Projects',
-      value: mounted ? (projects?.length || 0) : 0,
+      value: projects?.length || 0,
       icon: FolderKanban,
       description: 'Active portfolio items',
     },
     {
       title: 'Total Skills',
-      value: mounted ? (skills?.length || 0) : 0,
+      value: skills?.length || 0,
       icon: Wrench,
       description: 'Showcased technologies',
     },
     {
       title: 'Blog Posts',
-      value: mounted ? (posts?.length || 0) : 0,
+      value: posts?.length || 0,
       icon: FileText,
       description: 'Published articles',
     },
     {
       title: 'Services',
-      value: mounted ? (services?.length || 0) : 0,
+      value: services?.length || 0,
       icon: Briefcase,
       description: 'Active offerings',
     },
     {
       title: 'Messages',
-      value: mounted ? (messages?.filter((m: any) => !m.read).length || 0) : 0,
+      value: messages?.filter((message: { read: boolean }) => !message.read).length || 0,
       icon: Mail,
       description: 'Unread inquiries',
     },
   ];
 
-  if (!mounted) {
-    return (
-      <div className="space-y-8 animate-pulse">
-        <div className="h-10 w-48 bg-gray-200 rounded" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {[...Array(5)].map((_, i) => (
-            <Card key={i} className="h-32 bg-gray-100" />
-          ))}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8">

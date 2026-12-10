@@ -123,10 +123,8 @@ export default function MessagesPage() {
 
         // Normalize attachments (support legacy single attachmentUrl if it exists)
         const allAttachments = [...(msg.attachments || [])];
-        // @ts-ignore - support older schema field during transition
-        if (msg.attachmentUrl) {
+        if ('attachmentUrl' in msg && typeof msg.attachmentUrl === 'string') {
             allAttachments.push({
-                // @ts-ignore
                 url: msg.attachmentUrl,
                 name: 'Legacy Attachment'
             });

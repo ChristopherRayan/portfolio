@@ -1,56 +1,50 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
-import { AnalyticsTracker } from '@/components/public/AnalyticsTracker';
-import { Suspense } from 'react';
+import { site } from '@/lib/site';
+
+const sans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: 'CRK',
-    template: '%s | CRK',
+    default: `${site.name} — ${site.role}`,
+    template: `%s — ${site.name}`,
   },
-  description: 'Personal portfolio of Christopher Rayan Kuchawo, a Full Stack Web Developer. Expert in Next.js, React, Node.js, and modern web technologies.',
-  keywords: ['Christopher Rayan Kuchawo', 'CRK', 'Full Stack Developer', 'Web Developer', 'React', 'Next.js', 'Portfolio'],
-  authors: [{ name: 'Christopher Rayan Kuchawo' }],
-  creator: 'Christopher Rayan Kuchawo',
+  description: site.description,
+  authors: [{ name: site.name }],
+  creator: site.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://crk-portfolio.com', // Replace with actual URL later
-    title: 'CRK | Full Stack Developer',
-    description: 'Personal portfolio of Christopher Rayan Kuchawo, a Full Stack Web Developer.',
-    siteName: 'CRK Portfolio',
-    images: [
-      {
-        url: '/og-image.jpg', // Placeholder
-        width: 1200,
-        height: 630,
-        alt: 'CRK Portfolio',
-      },
-    ],
+    url: '/',
+    siteName: site.name,
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CRK | Full Stack Developer',
-    description: 'Personal portfolio of Christopher Rayan Kuchawo, a Full Stack Web Developer.',
-    images: ['/og-image.jpg'],
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fdfcfa' },
+    { media: '(prefers-color-scheme: dark)', color: '#121110' },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <Providers>
+        <Providers authEnabled={Boolean(process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET)}>
           {children}
-          <Suspense fallback={null}>
-            <AnalyticsTracker />
-          </Suspense>
           <Toaster />
         </Providers>
       </body>

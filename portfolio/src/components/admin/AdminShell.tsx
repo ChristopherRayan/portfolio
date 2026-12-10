@@ -14,8 +14,8 @@ import {
   LogOut,
   Menu,
   Briefcase,
-  BarChart3,
-  ShieldCheck,
+  ExternalLink,
+  Trophy,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
@@ -25,14 +25,13 @@ import { IContact } from '@/models/Contact';
 
 const sidebarItems = [
   { name: 'Overview', href: '/admin', icon: LayoutDashboard },
-  { name: 'Projects', href: '/admin/projects', icon: FolderKanban },
-  { name: 'Skills', href: '/admin/skills', icon: Wrench },
+  { name: 'Messages', href: '/admin/messages', icon: Mail },
   { name: 'Profile', href: '/admin/profile', icon: User },
+  { name: 'Projects', href: '/admin/projects', icon: FolderKanban },
+  { name: 'Recognition', href: '/admin/recognition', icon: Trophy },
+  { name: 'Skills', href: '/admin/skills', icon: Wrench },
   { name: 'Services', href: '/admin/services', icon: Briefcase },
   { name: 'Blog', href: '/admin/blog', icon: FileText },
-  { name: 'Messages', href: '/admin/messages', icon: Mail },
-  { name: 'Analytics', href: '/admin/analytics', icon: BarChart3 },
-  { name: 'Audit Logs', href: '/admin/audit-logs', icon: ShieldCheck },
 ];
 
 export function AdminShell({
@@ -128,6 +127,16 @@ export function AdminShell({
           </div>
 
           <div className="p-3 border-t space-y-3">
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={collapsed ? 'View site' : undefined}
+              className={cn('flex items-center gap-3 rounded-lg py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground', collapsed ? 'justify-center' : 'px-3')}
+            >
+              <ExternalLink className="h-4 w-4 shrink-0" />
+              {!collapsed && <span>View site</span>}
+            </a>
             <div className={cn("flex", collapsed ? "justify-center" : "justify-between items-center px-3")}>
                 {!collapsed && <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">Theme</span>}
                 <ThemeToggle />

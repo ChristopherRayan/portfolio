@@ -1,85 +1,54 @@
-# Free Deployment
+# Running the portfolio
 
-This app is best deployed on:
+Run commands from the `portfolio` directory.
 
-- `Vercel` free plan for the Next.js app
-- `MongoDB Atlas` free plan for the database
-- `Cloudinary` free plan for uploads
-
-## Why this stack
-
-- The app is a single Next.js application with API routes, which Vercel supports directly.
-- It uses MongoDB via Mongoose, so Atlas is the simplest free managed database.
-- Production file uploads should not use local disk, so Cloudinary handles that cleanly.
-
-## 1. Prepare environment variables
-
-Create production values based on [.env.example](/C:/Users/chris/OneDrive/Documents/PROJECTS/PORTFOLIO/portfolio/.env.example).
-
-Required values:
-
-- `MONGODB_URI`
-- `NEXTAUTH_SECRET`
-- `NEXTAUTH_URL`
-- `ADMIN_EMAIL`
-- `ADMIN_PASSWORD_HASH`
-- `CLOUDINARY_CLOUD_NAME`
-- `CLOUDINARY_API_KEY`
-- `CLOUDINARY_API_SECRET`
-
-Optional but recommended:
-
-- `GMAIL_EMAIL`
-- `GMAIL_APP_PASSWORD`
-
-## 2. Create free external services
-
-### MongoDB Atlas
-
-1. Create a free cluster.
-2. Create a database user.
-3. Allow Vercel access with `0.0.0.0/0` for now, or tighten it later.
-4. Copy the connection string into `MONGODB_URI`.
-
-### Cloudinary
-
-1. Create a free Cloudinary account.
-2. Copy `cloud name`, `api key`, and `api secret`.
-3. Add them to Vercel environment variables.
-
-### Gmail SMTP
-
-1. Enable 2-factor authentication on the Gmail account.
-2. Generate an app password.
-3. Set `GMAIL_EMAIL` and `GMAIL_APP_PASSWORD`.
-
-## 3. Generate admin password hash
-
-Run this locally from the app folder:
-
-```powershell
-node -e "console.log(require('bcryptjs').hashSync('your-admin-password', 10))"
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
 ```
 
-Put the output into `ADMIN_PASSWORD_HASH`.
+Open http://localhost:3000. Without a configured MongoDB connection, public pages use the existing local portrait, resume, and project artwork, with empty states for unpublished content. Database writes are unavailable until configured; messages never report false success.
 
-## 4. Deploy to Vercel
+## Configuration
 
-1. Push the `portfolio` app to GitHub.
-2. Import the repo into Vercel.
-3. Set the project root directory to `portfolio`.
-4. Add all environment variables in Vercel Project Settings.
-5. Deploy.
+Set values from [.env.example](.env.example):
 
-## 5. Set the final site URL
+- `MONGODB_URI`: MongoDB connection string.
+- `NEXTAUTH_SECRET`: a long random secret, required for admin authentication.
+- `NEXTAUTH_URL`: the deployment's actual HTTPS address.
+- `NEXT_PUBLIC_SITE_URL`: the same public address, used for social metadata and the sitemap.
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH`: admin credentials. Generate a bcrypt hash locally; never commit plaintext passwords.
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: required for production uploads.
+- `GMAIL_EMAIL`, `GMAIL_APP_PASSWORD`: optional SMTP notifications. Messages are saved in MongoDB independently of email delivery.
 
-After the first deploy, update:
+Copy only the example environment file into version control. Do not commit `.env.local` or private documents.
 
-- `NEXTAUTH_URL=https://your-live-domain`
+## Uploads and privacy
 
-Then redeploy.
+Public image/resume uploads require an authenticated session and `purpose=media`. Contact attachments accept PDF, JPEG, PNG, WebP, and GIF files up to 10 MB each, with at most five attached per message. The server checks file signatures and request size.
 
-## Notes
+Contact attachments are stored in authenticated Cloudinary storage in production and in ignored `private-uploads/attachments` locally. Only authenticated admins can download through `/api/attachments/[file]`. The portfolio's pre-existing identity document and invoice images were relocated into the ignored `private-uploads` directory. Keep backups of these files separately.
 
-- In production, uploads now require Cloudinary. Local disk uploads are only for development.
-- If you committed real secrets in `.env.local`, rotate them before going live.
+The built-in request limiter operates per process. A deployment with several instances should use a shared rate limit store and enforce matching upload limits at the hosting layer. Unsubmitted uploads should be cleaned up periodically.
+
+## Checks
+
+```sh
+npm test
+npx tsc --noEmit
+npm run build
+npm run lint
+```
+
+## Deployment
+
+Deploy this Next.js app with the repository's `portfolio` folder as the project root. Configure MongoDB, Cloudinary, authentication, and the final site address in your host's environment settings. Set database network access according to the host's supported outbound networking.
+
+Local disk storage is for development only. Production upload endpoints return an explicit unavailable response without Cloudinary configuration. After deploying, verify login, saving profile content, contact delivery, and attachment downloads with your configured services.
+
+## Dependency maintenance
+
+The npm overrides select patched Nodemailer and PostCSS selector parser releases. Auth.js currently declares an older optional mailer peer range; this app uses credentials authentication and calls Nodemailer's SMTP transport directly. Verify SMTP delivery when configuring credentials.
+
+The public app and updated API/security files pass the scoped ESLint check. The repository-wide lint command still reports existing typing issues in legacy admin components and scripts; the production build and TypeScript check pass.

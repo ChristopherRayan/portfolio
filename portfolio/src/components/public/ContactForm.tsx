@@ -4,10 +4,8 @@ import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea'; // Need to add textarea component or use native
 import {
   Form,
   FormControl,
@@ -18,11 +16,6 @@ import {
 } from '@/components/ui/form';
 import { toast } from 'sonner';
 import { useSearchParams } from 'next/navigation';
-
-// Since I haven't added textarea component via shadcn yet, I'll use a basic styled textarea or add it.
-// I'll assume I can just use a standard HTML textarea with Shadcn styling classes for now.
-// Actually, I should add textarea component. I'll do that in a separate step or just mock it here.
-// I'll stick to standard textarea with Tailwind classes matching Input.
 
 import { Paperclip, X, Loader2 } from 'lucide-react';
 import { contactSchema } from '@/lib/validations';
@@ -35,7 +28,7 @@ export function ContactForm() {
   const [isUploading, setIsUploading] = useState(false);
   const searchParams = useSearchParams();
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<z.input<typeof formSchema>, unknown, z.output<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
@@ -44,7 +37,7 @@ export function ContactForm() {
       message: '',
       attachments: [],
     },
-  } as any);
+  });
 
   // Auto-fill form from URL parameters
   useEffect(() => {
@@ -64,22 +57,6 @@ export function ContactForm() {
     }
   }, [searchParams, form]);
 
-  useEffect(() => {
-    const serviceName = searchParams.get('service');
-    const subjectParam = searchParams.get('subject');
-
-    if (subjectParam) {
-      form.setValue('subject', subjectParam);
-    }
-
-    if (serviceName) {
-      const currentMessage = form.getValues('message');
-      if (!currentMessage) {
-        form.setValue('message', `I would like to inquire about your ${serviceName} service.`);
-      }
-    }
-  }, [searchParams, form]);
-
   const attachments = form.watch('attachments') || [];
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -88,9 +65,16 @@ export function ContactForm() {
 
     if (attachments.length + files.length > 5) {
       toast.error('You can only attach up to 5 files');
+      e.target.value = '';
       return;
     }
 
+    const allowedTypes = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif']);
+    if (Array.from(files).some(file => file.size > 10 * 1024 * 1024 || !allowedTypes.has(file.type))) {
+      toast.error('Choose a PDF, JPEG, PNG, WebP, or GIF no larger than 10 MB.');
+      e.target.value = '';
+      return;
+    }
     setIsUploading(true);
     const newAttachments = [...attachments];
 
@@ -105,15 +89,14 @@ export function ContactForm() {
                 body: formData,
             });
 
-            if (!res.ok) throw new Error('Upload failed');
-
             const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Upload failed');
             newAttachments.push({
                 url: data.secure_url,
                 name: file.name
             });
         } catch (error) {
-            toast.error(`Failed to upload ${file.name}`);
+            toast.error(error instanceof Error ? error.message : `Failed to upload ${file.name}`);
         }
     }
 
@@ -140,50 +123,22 @@ export function ContactForm() {
         body: JSON.stringify(values),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send message');
-      }
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Failed to send message. Please try again.');
 
-      toast.success('Message sent successfully!');
+      toast.success('Thanks — your message is on its way. I’ll reply by email.');
       form.reset();
     } catch (error) {
-      toast.error('Failed to send message. Please try again.');
+      toast.error(error instanceof Error ? error.message : 'Failed to send message. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-background pt-20 pb-20 px-4">
-        {/* Background Decor */}
-        <div className="absolute top-0 right-0 -z-10 bg-primary/5 w-[500px] h-[500px] rounded-full blur-[120px] opacity-50" />
-        <div className="absolute bottom-0 left-0 -z-10 bg-secondary/10 w-[400px] h-[400px] rounded-full blur-[100px] opacity-50" />
-
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-           initial={{ opacity: 0, y: 20 }}
-           whileInView={{ opacity: 1, y: 0 }}
-           viewport={{ once: true }}
-           transition={{ duration: 0.5 }}
-           className="mb-14 text-center relative z-10"
-        >
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight mb-4">
-            Get In <span className="text-primary">Touch</span>
-          </h1>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto">
-             Have a project in mind or just want to say hi? Feel free to reach out!
-          </p>
-        </motion.div>
-
-        <motion.div
-           initial={{ opacity: 0, scale: 0.95 }}
-           whileInView={{ opacity: 1, scale: 1 }}
-           viewport={{ once: true }}
-           transition={{ duration: 0.5, delay: 0.2 }}
-           className="max-w-md mx-auto bg-card/30 backdrop-blur-md p-8 rounded-2xl shadow-xl border border-white/10 relative z-10"
-        >
+    <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} aria-busy={isSubmitting || isUploading} className="space-y-6">
               <FormField
                 control={form.control}
                 name="name"
@@ -191,7 +146,7 @@ export function ContactForm() {
                   <FormItem>
                     <FormLabel>Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Your Name" {...field} />
+                      <Input autoComplete="name" placeholder="Jane Banda" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -204,7 +159,7 @@ export function ContactForm() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="your.email@example.com" {...field} />
+                      <Input type="email" autoComplete="email" placeholder="jane@company.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -217,7 +172,7 @@ export function ContactForm() {
                   <FormItem>
                     <FormLabel>Subject</FormLabel>
                     <FormControl>
-                      <Input placeholder="Project Inquiry" {...field} />
+                      <Input placeholder="A project, a role, or a question" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -231,8 +186,8 @@ export function ContactForm() {
                     <FormLabel>Message</FormLabel>
                     <FormControl>
                       <textarea
-                        className="flex min-h-[120px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="Type your message here..."
+                        className="flex min-h-[160px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs md:text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                        placeholder="A few lines about what you have in mind…"
                         {...field}
                       />
                     </FormControl>
@@ -244,18 +199,19 @@ export function ContactForm() {
               <div className="space-y-4">
                 <FormLabel className="flex items-center gap-2">
                   <Paperclip className="h-4 w-4" />
-                  Attachments (Max 5)
+                  Attachments (optional, up to 5)
                 </FormLabel>
-                
+
+                <p id="attachment-help" className="text-xs leading-relaxed text-muted-foreground">PDF, JPEG, PNG, WebP or GIF. Up to 10 MB per file.</p>
                 <div className="flex flex-wrap gap-2">
                     {attachments.map((file, index) => (
                         <div key={index} className="flex items-center gap-2 bg-muted/50 px-3 py-1 rounded-full text-xs border">
                             <span className="truncate max-w-[150px]">{file.name}</span>
-                            <button 
-                                type="button" 
+                            <button
+                                type="button"
                                 onClick={() => removeAttachment(index)}
                                 className="text-muted-foreground hover:text-destructive transition-colors"
-                                aria-label="Remove Attachment"
+                                aria-label={`Remove ${file.name}`}
                             >
                                 <X className="h-3 w-3" />
                             </button>
@@ -263,18 +219,19 @@ export function ContactForm() {
                     ))}
                     {attachments.length < 5 && (
                         <div className="relative">
-                            <Input 
-                                type="file" 
-                                multiple 
+                            <Input
+                                type="file"
+                                multiple
                                 onChange={handleFileChange}
-                                className="hidden"
+                                className="sr-only peer"
+                                aria-describedby="attachment-help"
                                 id="file-upload"
-                                accept=".pdf,.doc,.docx,image/*"
+                                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif"
                                 disabled={isUploading}
                             />
-                            <label 
+                            <label
                                 htmlFor="file-upload"
-                                className="flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full text-xs border border-primary/20 cursor-pointer transition-colors"
+                                className="flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full text-xs border border-primary/20 cursor-pointer transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-4"
                             >
                                 {isUploading ? (
                                     <Loader2 className="h-3 w-3 animate-spin" />
@@ -288,32 +245,11 @@ export function ContactForm() {
                 </div>
               </div>
 
-              <Button 
-                type="submit" 
-                className="w-full bg-primary text-primary-foreground font-black py-6 rounded-2xl hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 group" 
-                disabled={isSubmitting || isUploading}
-              >
-                {isSubmitting ? (
-                  <div className="flex items-center gap-2">
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    <span className="uppercase tracking-widest text-xs">Sending...</span>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <span className="uppercase tracking-widest text-xs">Send Message</span>
-                    <motion.div
-                      animate={{ x: [0, 5, 0] }}
-                      transition={{ repeat: Infinity, duration: 1.5 }}
-                    >
-                      {/* Arrow icon or similar */}
-                    </motion.div>
-                  </div>
-                )}
+              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || isUploading}>
+                {isSubmitting ? <><Loader2 className="animate-spin" aria-hidden="true" />Sending…</> : 'Send message'}
               </Button>
             </form>
           </Form>
-        </motion.div>
-      </div>
     </div>
   );
 }

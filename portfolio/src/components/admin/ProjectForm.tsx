@@ -338,7 +338,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
             />
             
             <div className="space-y-4 pt-4 border-t">
-              <h3 className="text-lg font-bold flex items-center gap-2"><Zap className="w-5 h-5 text-yellow-500" /> Solution Highlights</h3>
+              <h3 className="text-lg font-bold flex items-center gap-2"><Zap className="w-5 h-5 text-primary" /> Solution Highlights</h3>
               <FormField
                 control={form.control}
                 name="solution.description"
@@ -367,7 +367,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
 
             <div className="space-y-4 pt-4 border-t">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-bold flex items-center gap-2"><Layout className="w-5 h-5 text-yellow-500" /> Key Features</h3>
+                <h3 className="text-lg font-bold flex items-center gap-2"><Layout className="w-5 h-5 text-primary" /> Key Features</h3>
                 <Button type="button" variant="outline" size="sm" onClick={() => appendFeature({ title: '', description: '' })}>
                   <Plus className="w-4 h-4 mr-2" /> Add Feature
                 </Button>
@@ -407,7 +407,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
           {/* ARCHITECTURE TAB */}
           <TabsContent value="architecture" className="space-y-6 border p-6 rounded-lg bg-card/30">
              <div className="space-y-4">
-               <h3 className="text-lg font-bold flex items-center gap-2"><Box className="w-5 h-5 text-yellow-500" /> System Architecture</h3>
+               <h3 className="text-lg font-bold flex items-center gap-2"><Box className="w-5 h-5 text-primary" /> System Architecture</h3>
                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                  <FormField
                    control={form.control}
@@ -453,7 +453,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
              </div>
 
              <div className="space-y-4 pt-4 border-t">
-               <h3 className="text-lg font-bold flex items-center gap-2"><Code className="w-5 h-5 text-yellow-500" /> Technology Stack Breakdown</h3>
+               <h3 className="text-lg font-bold flex items-center gap-2"><Code className="w-5 h-5 text-primary" /> Technology Stack Breakdown</h3>
                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                  <FormField
                    control={form.control}
@@ -489,7 +489,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
              </div>
 
              <div className="space-y-4 pt-4 border-t">
-               <h3 className="text-lg font-bold flex items-center gap-2"><Users className="w-5 h-5 text-yellow-500" /> My Role & Contributions</h3>
+               <h3 className="text-lg font-bold flex items-center gap-2"><Users className="w-5 h-5 text-primary" /> My Role & Contributions</h3>
                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <FormField
                     control={form.control}
@@ -529,7 +529,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
           <TabsContent value="challenges" className="space-y-6 border p-6 rounded-lg bg-card/30">
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-bold flex items-center gap-2"><AlertCircle className="w-5 h-5 text-yellow-500" /> Challenges & Solutions</h3>
+                <h3 className="text-lg font-bold flex items-center gap-2"><AlertCircle className="w-5 h-5 text-primary" /> Challenges & Solutions</h3>
                 <Button type="button" variant="outline" size="sm" onClick={() => appendChallenge({ problem: '', solution: '' })}>
                   <Plus className="w-4 h-4 mr-2" /> Add Challenge
                 </Button>
@@ -570,7 +570,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
 
             <div className="space-y-4 pt-4 border-t">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-bold flex items-center gap-2"><Shield className="w-5 h-5 text-yellow-500" /> Security Best Practices</h3>
+                <h3 className="text-lg font-bold flex items-center gap-2"><Shield className="w-5 h-5 text-primary" /> Security Best Practices</h3>
                 <Button type="button" variant="outline" size="sm" onClick={() => appendSecurity({ title: '', description: '' })}>
                   <Plus className="w-4 h-4 mr-2" /> Add Security Item
                 </Button>
@@ -642,7 +642,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
                 name="outcome.improvements"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-yellow-400">Future Improvements</FormLabel>
+                    <FormLabel className="text-primary">Future Improvements</FormLabel>
                     <FormControl>
                       <Textarea placeholder="Add predictive analytics, SMS alerts..." value={(field.value || []).join('\n')} onChange={(e) => field.onChange(e.target.value.split('\n').filter(Boolean))} />
                     </FormControl>
@@ -654,7 +654,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
 
             <div className="space-y-4 pt-4 border-t">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-bold flex items-center gap-2"><Eye className="w-5 h-5 text-yellow-500" /> Interaction Screenshots</h3>
+                <h3 className="text-lg font-bold flex items-center gap-2"><Eye className="w-5 h-5 text-primary" /> Interaction Screenshots</h3>
                 <Button type="button" variant="outline" size="sm" onClick={() => appendScreenshot({ key: '', url: '' })}>
                   <Plus className="w-4 h-4 mr-2" /> Add Screenshot
                 </Button>
@@ -702,7 +702,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
             <Button type="button" variant="outline" onClick={onCancel}>
                 Cancel
             </Button>
-            <Button type="submit" disabled={isLoading} className="min-w-[150px] bg-yellow-400 hover:bg-yellow-500 text-black font-bold">
+            <Button type="submit" disabled={isLoading} className="min-w-[150px] bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
                 {isLoading ? 'Saving...' : initialData ? 'Update Project' : 'Create Project'}
             </Button>
         </div>

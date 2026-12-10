@@ -37,7 +37,7 @@ export interface Reference {
 }
 
 export interface IProfile extends Document {
-  _id: any;
+  _id: mongoose.Types.ObjectId;
   name: string;
   title: string;
   bio: string;
@@ -137,9 +137,6 @@ const ProfileSchema: Schema = new Schema(
 
 // Ensure only one profile exists
 // Prevent Mongoose 'OverwriteModelError' in development
-if (process.env.NODE_ENV === 'development') {
-  delete mongoose.models.Profile;
-}
 
 const Profile = mongoose.models.Profile || mongoose.model<IProfile>('Profile', ProfileSchema);
 

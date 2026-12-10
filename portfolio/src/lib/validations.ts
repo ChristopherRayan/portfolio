@@ -137,14 +137,14 @@ export const profileSchema = z.object({
 });
 
 export const contactSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  email: z.string().email('Invalid email'),
-  subject: z.string().min(1, 'Subject is required'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  name: z.string().trim().min(1, 'Name is required').max(150),
+  email: z.string().trim().email('Invalid email').max(254),
+  subject: z.string().trim().min(1, 'Subject is required').max(200),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters').max(10000),
   attachments: z.array(z.object({
-    url: z.string(),
-    name: z.string(),
-  })).default([]),
+    url: z.string().regex(/^\/api\/attachments\/[0-9a-f-]{36}\.(pdf|jpg|png|webp|gif)$/, 'Invalid attachment'),
+    name: z.string().min(1).max(255),
+  })).max(5).default([]),
 });
 
 export const blogSchema = z.object({
@@ -185,4 +185,22 @@ export const benefitSchema = z.object({
   title: z.string().min(1, 'Title is required'),
   description: z.string().min(1, 'Description is required'),
   order: z.number().default(0),
+});
+
+export const achievementSchema = z.object({
+  title: z.string().min(1, 'Title is required'),
+  slug: z.string().min(1, 'Slug is required').regex(/^[a-z0-9-]+$/, 'Use lowercase letters, numbers and hyphens'),
+  kind: z.enum(['award', 'event', 'certification', 'press']).default('award'),
+  award: z.string().optional(),
+  event: z.string().min(1, 'Event is required'),
+  organiser: z.string().optional(),
+  date: z.coerce.date(),
+  location: z.string().optional(),
+  prize: z.string().optional(),
+  summary: z.string().min(1, 'Summary is required'),
+  body: z.string().optional(),
+  images: z.array(z.object({ url: z.string().min(1), caption: z.string().optional() })).default([]),
+  sources: z.array(z.object({ label: z.string().min(1), url: z.string().url() })).default([]),
+  project: z.string().optional(),
+  featured: z.boolean().default(true),
 });

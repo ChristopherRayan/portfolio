@@ -1,17 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Project from '@/models/Project';
-import { auth } from '@/lib/auth';
+import { currentSession as auth } from '@/lib/auth';
 import { projectSchema } from '@/lib/validations';
-import { logAudit } from '@/lib/audit';
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<Record<string, string>> }
 ) {
-  await dbConnect();
   const { id } = await params;
   try {
+    await dbConnect();
     const project = await Project.findById(id);
     if (!project) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
@@ -31,27 +30,18 @@ export async function PUT(
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  await dbConnect();
   const { id } = await params;
   try {
+    await dbConnect();
     const body = await req.json();
     const validatedData = projectSchema.parse(body);
-    const project = await Project.findByIdAndUpdate(id, validatedData as any, {
+    const project = await Project.findByIdAndUpdate(id, validatedData, {
       new: true,
       runValidators: true,
     });
     if (!project) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
     }
-
-    // Log the audit event
-    await logAudit({
-      action: 'UPDATE',
-      entity: 'PROJECT',
-      entityId: project._id.toString(),
-      details: `Updated project: ${project.title}`,
-      performedBy: session.user.email || 'Admin'
-    });
 
     return NextResponse.json(project);
   } catch (error) {
@@ -68,22 +58,13 @@ export async function DELETE(
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  await dbConnect();
   const { id } = await params;
   try {
+    await dbConnect();
     const project = await Project.findByIdAndDelete(id);
     if (!project) {
       return NextResponse.json({ error: 'Project not found' }, { status: 404 });
     }
-
-    // Log the audit event
-    await logAudit({
-      action: 'DELETE',
-      entity: 'PROJECT',
-      entityId: id,
-      details: `Deleted project: ${project.title}`,
-      performedBy: session.user.email || 'Admin'
-    });
 
     return NextResponse.json({ message: 'Project deleted' });
   } catch (error) {

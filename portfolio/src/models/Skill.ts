@@ -1,7 +1,7 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface ISkill extends Document {
-  _id: any;
+  _id: mongoose.Types.ObjectId;
   name: string;
   percentage: number;
   category: 'Programming Languages' | 'Frontend Development' | 'Backend Development' | 'Databases' | 'Networking & Security' | 'Tools & Platforms' | 'Design & Multimedia' | 'System Administration';

@@ -1,3 +1,4 @@
+import { sanitizeArticle } from '@/lib/sanitize';
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Blog from '@/models/Blog';
@@ -24,7 +25,7 @@ export async function GET(
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
 
-    return NextResponse.json(post);
+    return NextResponse.json({ ...post.toObject(), content: sanitizeArticle(post.content) });
   } catch (error) {
     console.error('Error fetching blog post by slug:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

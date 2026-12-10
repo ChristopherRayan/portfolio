@@ -17,8 +17,8 @@ import { profileSchema } from '@/lib/validations';
 import { IProfile } from '@/models/Profile';
 import { FileUpload } from '@/components/admin/FileUpload';
 import { 
-  Plus, Trash2, Github, Linkedin, Facebook, Instagram, Calendar, 
-  Briefcase, GraduationCap, Award, Languages, Quote, Heart,
+  Plus, Trash2, Github, Linkedin, Facebook, Instagram, 
+  Briefcase, GraduationCap, Award, Languages, Quote,
   User, Image as ImageIcon, Link as LinkIcon, FileText, ListChecks, MapPin, Mail, Phone, Clock
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
@@ -92,11 +92,6 @@ export function ProfileForm({ initialData, onSubmit, isLoading }: ProfileFormPro
     }),
   } as any);
 
-  const { fields: timelineFields, append: appendTimeline, remove: removeTimeline } = useFieldArray({
-    control: form.control,
-    name: "timeline"
-  });
-
   const { fields: experienceFields, append: appendExperience, remove: removeExperience } = useFieldArray({
     control: form.control,
     name: "experience"
@@ -129,6 +124,7 @@ export function ProfileForm({ initialData, onSubmit, isLoading }: ProfileFormPro
 
       const formData = new FormData();
       formData.append('file', file);
+          formData.append('purpose', 'media');
       
       try {
           // Show some loading state if possible
@@ -390,41 +386,8 @@ export function ProfileForm({ initialData, onSubmit, isLoading }: ProfileFormPro
               </Card>
             </TabsContent>
 
-            {/* --- RESUME TAB (Timeline, Experience, Education) --- */}
+            {/* --- RESUME TAB (Experience, Education) --- */}
             <TabsContent value="resume" className="space-y-12 focus-visible:outline-none">
-              <section className="space-y-6">
-                <div className="flex items-center justify-between border-b pb-4">
-                  <div className="flex items-center gap-3">
-                    <Calendar className="h-6 w-6 text-primary" />
-                    <h3 className="text-xl font-black uppercase tracking-tight">Career Journey Timeline</h3>
-                  </div>
-                  <Button type="button" variant="secondary" size="sm" className="font-bold uppercase tracking-widest text-[10px]" onClick={() => appendTimeline({ year: '', title: '', description: '' })}>
-                      <Plus className="h-3 w-3 mr-2" /> Add Milestone
-                  </Button>
-                </div>
-                <div className="space-y-4">
-                    {timelineFields.map((field, index) => (
-                        <Card key={field.id} className="p-6 bg-muted/5 border-dashed relative group transition-all hover:bg-muted/10">
-                            <Button type="button" variant="ghost" size="icon" className="absolute top-4 right-4 text-destructive opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeTimeline(index)}>
-                                <Trash2 className="h-4 w-4" />
-                            </Button>
-                            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pr-8">
-                                <FormField control={form.control} name={`timeline.${index}.year`} render={({ field }) => (
-                                    <FormItem><FormLabel className="text-[10px] font-black uppercase text-muted-foreground">Year</FormLabel><Input placeholder="2024" className="bg-background" {...field} /></FormItem>
-                                )} />
-                                <FormField control={form.control} name={`timeline.${index}.title`} render={({ field }) => (
-                                    <FormItem className="md:col-span-1"><FormLabel className="text-[10px] font-black uppercase text-muted-foreground">Title</FormLabel><Input placeholder="Graduated..." className="bg-background" {...field} /></FormItem>
-                                )} />
-                                <FormField control={form.control} name={`timeline.${index}.description`} render={({ field }) => (
-                                    <FormItem className="md:col-span-2"><FormLabel className="text-[10px] font-black uppercase text-muted-foreground">Description</FormLabel><Input placeholder="Details..." className="bg-background" {...field} /></FormItem>
-                                )} />
-                            </div>
-                        </Card>
-                    ))}
-                    {timelineFields.length === 0 && <div className="text-center py-10 border-2 border-dashed rounded-xl text-muted-foreground font-medium italic">No timeline events added yet.</div>}
-                </div>
-              </section>
-
               <section className="space-y-6">
                 <div className="flex items-center justify-between border-b pb-4">
                   <div className="flex items-center gap-3">
@@ -555,25 +518,6 @@ export function ProfileForm({ initialData, onSubmit, isLoading }: ProfileFormPro
                     </div>
                   </section>
               </div>
-
-              <section className="space-y-6">
-                <div className="flex items-center gap-3 border-b pb-4">
-                  <Heart className="h-6 w-6 text-primary" />
-                  <h3 className="text-xl font-black uppercase tracking-tight">Hobbies & Interests</h3>
-                </div>
-                <Card className="p-8 bg-muted/5 group">
-                  <div className="space-y-3">
-                    <FormLabel className="text-[10px] font-black uppercase text-muted-foreground">List your hobbies (One per line)</FormLabel>
-                    <Textarea 
-                      placeholder="Enter hobbies..."
-                      className="h-32 bg-background font-mono text-sm leading-relaxed"
-                      value={form.watch('hobbies')?.join('\n') || ''}
-                      onChange={(e) => form.setValue('hobbies', e.target.value.split('\n').filter(h => h.trim() !== ''))}
-                    />
-                    <FormDescription>These will be displayed as badges on your About Me page.</FormDescription>
-                  </div>
-                </Card>
-              </section>
 
               <section className="space-y-6">
                 <div className="flex items-center justify-between border-b pb-4">
