@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PhotoGallery } from '@/components/public/PhotoGallery';
 import { getAchievementsForProject, getPublicProject, getPublicProjects } from '@/lib/public-data';
-import { RecognitionCard } from '@/components/public/ui';
+import { MediaFrame } from '@/components/public/MediaFrame';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -32,7 +31,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Prose({ children }: { children?: string }) {
   if (!children) return null;
-  return <p className="whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{children}</p>;
+  return <p className="max-w-[75ch] whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 function List({ title, items }: { title: string; items?: string[] }) {
@@ -54,9 +53,9 @@ function List({ title, items }: { title: string; items?: string[] }) {
 
 function Items({ items }: { items: { title: string; description: string }[] }) {
   return (
-    <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+    <dl className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
       {items.map((item, index) => (
-        <div key={index}>
+        <div key={index} className="rounded-xl border border-border bg-card p-5">
           <dt className="font-semibold">{item.title}</dt>
           <dd className="mt-1.5 leading-relaxed text-muted-foreground">{item.description}</dd>
         </div>
@@ -82,6 +81,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     project.category && ['Type', project.category],
     project.duration && ['Timeline', project.duration],
   ].filter(Boolean) as [string, string][];
+  const links = (project.liveUrl || project.githubUrl) ? (
+    <div className="mt-7 flex flex-wrap gap-3">
+      {project.liveUrl && <Button asChild size="lg"><a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Visit live site</a></Button>}
+      {project.githubUrl && <Button asChild size="lg" variant="outline"><a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" />View source</a></Button>}
+    </div>
+  ) : null;
 
   return (
     <article className="pb-24">
@@ -89,55 +94,62 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />All projects
         </Link>
-        <header className="mt-10 grid gap-10 md:grid-cols-[1fr_280px] md:gap-16">
-          <div>
-            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
-            <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground">{project.subtitle || project.description}</p>
-          </div>
-          <div className="space-y-6 md:pt-2">
-            {facts.length > 0 && (
-              <dl className="space-y-4">
-                {facts.map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="eyebrow">{label}</dt>
-                    <dd className="mt-1">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {!!project.technologies?.length && (
-              <div>
-                <p className="eyebrow">Built with</p>
-                <p className="mt-1">{project.technologies.join(', ')}</p>
-              </div>
-            )}
-            {(project.liveUrl || project.githubUrl) && (
-              <div className="flex flex-wrap gap-2">
-                {project.liveUrl && <Button asChild size="sm"><a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Live site</a></Button>}
-                {project.githubUrl && <Button asChild size="sm" variant="outline"><a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github aria-hidden="true" />Source</a></Button>}
-              </div>
-            )}
-          </div>
+        <header className="mt-8 max-w-5xl">
+          {project.category && <p className="eyebrow">{project.category}</p>}
+          <h1 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">{project.title}</h1>
+          <p className="mt-5 text-xl leading-relaxed text-muted-foreground 2xl:text-2xl">{project.subtitle || project.description}</p>
+          {links}
         </header>
       </div>
 
       {project.imageUrl && (
-        <div className="container mt-12">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-muted/50">
-            <Image src={project.imageUrl} alt={`${project.title} preview`} fill preload sizes="(max-width: 1120px) 100vw, 1060px" className="object-contain" />
-          </div>
+        <div className="container mt-10 md:mt-12">
+          <MediaFrame src={project.imageUrl} alt={`${project.title} preview`} preload zoom={false} sizes="100vw" className="aspect-[16/10] max-h-[min(72vh,620px)] w-full rounded-3xl border border-border sm:aspect-[16/9] xl:aspect-[21/9]" imageClassName="p-4 sm:p-8" />
         </div>
       )}
 
-      <div className="container mt-16 max-w-3xl space-y-16">
-        {(project.overview || project.longDescription) && <Section title="Overview"><Prose>{project.overview || project.longDescription}</Prose></Section>}
-        {awards.length > 0 && (
-          <Section title="Recognition">
-            <div className="grid gap-6 sm:grid-cols-2">
-              {awards.map(item => <RecognitionCard key={item.slug} item={item} />)}
-            </div>
-          </Section>
+      <div className="container mt-14 grid gap-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 2xl:grid-cols-[minmax(0,1fr)_400px] 2xl:gap-24">
+      <aside className="order-first h-fit space-y-6 rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:order-last">
+        {facts.length > 0 && (
+          <dl className="grid grid-cols-2 gap-4 lg:grid-cols-1">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="eyebrow">{label}</dt>
+                <dd className="mt-1">{value}</dd>
+              </div>
+            ))}
+          </dl>
         )}
+        {!!project.technologies?.length && (
+          <div>
+            <p className="eyebrow">Built with</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {project.technologies.map(item => <li key={item} className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">{item}</li>)}
+            </ul>
+          </div>
+        )}
+        {awards.length > 0 && (
+          <div>
+            <p className="eyebrow">Recognition</p>
+            <ul className="mt-2 space-y-2">
+              {awards.map(item => (
+                <li key={item.slug}>
+                  <Link href={`/recognition/${item.slug}`} className="group flex items-start gap-2.5 text-sm">
+                    <Award aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="group-hover:text-primary">{item.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div className="border-t border-border pt-5 text-sm">
+          <p className="text-muted-foreground">Building something similar?</p>
+          <Link href="/contact" className="mt-1 inline-flex items-center gap-1.5 font-medium hover:text-primary">Let’s talk <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+        </div>
+      </aside>
+      <div className="min-w-0 space-y-16">
+        {(project.overview || project.longDescription) && <Section title="Overview"><Prose>{project.overview || project.longDescription}</Prose></Section>}
         {project.problem && <Section title="The problem"><Prose>{project.problem}</Prose></Section>}
         {(project.solution?.description || project.solution?.coreLogic) && (
           <Section title="The solution">
@@ -197,6 +209,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </Section>
         )}
+      </div>
       </div>
 
       {next && (

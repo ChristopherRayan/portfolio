@@ -40,61 +40,62 @@ export default async function RecognitionDetailPage({ params }: { params: Promis
         <Link href="/recognition" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />All recognition
         </Link>
-        <div className="mt-10 grid gap-10 md:grid-cols-[1fr_280px] md:gap-16">
-          <header>
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{item.title}</h1>
-            <p className="mt-5 max-w-2xl text-xl leading-relaxed text-muted-foreground">{item.summary}</p>
-          </header>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-1 md:pt-2">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt className="eyebrow">{label}</dt>
-                <dd className="mt-1">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <header className="mt-8 max-w-5xl">
+          <p className="eyebrow">{item.kind === 'event' ? 'Event' : 'Award'}</p>
+          <h1 className="mt-3 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.03em]">{item.title}</h1>
+          <p className="mt-5 text-xl leading-relaxed text-muted-foreground 2xl:text-2xl">{item.summary}</p>
+        </header>
+        <dl className="mt-10 flex flex-wrap gap-px overflow-hidden rounded-2xl border border-border bg-border">
+          {facts.map(([label, value]) => (
+            <div key={label} className="min-w-0 flex-1 basis-[calc(50%-1px)] bg-card p-4 sm:basis-[calc(33.333%-1px)] sm:p-5 xl:basis-0">
+              <dt className="eyebrow">{label}</dt>
+              <dd className="mt-1.5 text-sm leading-snug sm:text-base">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {!!item.images?.length && (
-        <div className="container mt-12">
+        <div className="container mt-6">
           <PhotoGallery photos={item.images} />
         </div>
       )}
 
-      <div className="container mt-14 max-w-3xl space-y-12">
-        {item.body && (
-          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-            {item.body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-          </div>
-        )}
-
-        {project && (
-          <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="eyebrow">The project</p>
-              <p className="mt-1 text-lg font-semibold">{project.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{project.description}</p>
+      <div className="container mt-14 grid gap-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16 2xl:grid-cols-[minmax(0,1fr)_440px] 2xl:gap-24">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-semibold tracking-tight">The story</h2>
+          {item.body && (
+            <div className="mt-5 max-w-[75ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
+              {item.body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
             </div>
-            <Button asChild variant="outline" className="shrink-0"><Link href={`/projects/${project.slug}`}>Read the case study</Link></Button>
-          </div>
-        )}
+          )}
+        </div>
 
-        {!!item.sources?.length && (
-          <section aria-labelledby="coverage">
-            <h2 id="coverage" className="eyebrow">Coverage</h2>
-            <ul className="mt-4 divide-y divide-border border-y border-border">
-              {item.sources.map(source => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-4 hover:text-primary">
-                    <span>{source.label}</span>
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <aside className="h-fit space-y-6 lg:sticky lg:top-24">
+          {project && (
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <p className="eyebrow">The project</p>
+              <p className="mt-2 text-lg font-semibold">{project.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+              <Button asChild variant="outline" className="mt-5 w-full"><Link href={`/projects/${project.slug}`}>Read the case study</Link></Button>
+            </div>
+          )}
+          {!!item.sources?.length && (
+            <section aria-labelledby="coverage" className="rounded-2xl border border-border bg-card p-6">
+              <h2 id="coverage" className="eyebrow">Coverage</h2>
+              <ul className="mt-3 divide-y divide-border">
+                {item.sources.map(source => (
+                  <li key={source.url}>
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-4 py-3 text-sm hover:text-primary">
+                      <span>{source.label}</span>
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
       </div>
     </article>
   );

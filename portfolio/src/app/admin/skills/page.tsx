@@ -27,7 +27,7 @@ export default function SkillsPage() {
   const [editingSkill, setEditingSkill] = useState<ISkill | null>(null);
   const queryClient = useQueryClient();
 
-  const { data: skills, isLoading } = useQuery<ISkill[]>({
+  const { data: skills } = useQuery<ISkill[]>({
     queryKey: ['skills'],
     queryFn: async () => {
       const res = await fetch('/api/skills');
@@ -37,7 +37,7 @@ export default function SkillsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: async (data: any) => {
+    mutationFn: async (data: unknown) => {
       const res = await fetch('/api/skills', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -55,7 +55,7 @@ export default function SkillsPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+    mutationFn: async ({ id, data }: { id: string; data: unknown }) => {
       const res = await fetch(`/api/skills/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

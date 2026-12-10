@@ -26,7 +26,7 @@ export default function ProjectsPage() {
   const [editingProject, setEditingProject] = useState<IProject | null>(null);
   const queryClient = useQueryClient();
 
-  const { data: projects, isLoading } = useQuery<IProject[]>({
+  const { data: projects } = useQuery<IProject[]>({
     queryKey: ['projects'],
     queryFn: async () => {
       const res = await fetch('/api/projects');
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: async (data: any) => {
+    mutationFn: async (data: unknown) => {
       const res = await fetch('/api/projects', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -54,7 +54,7 @@ export default function ProjectsPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+    mutationFn: async ({ id, data }: { id: string; data: unknown }) => {
       const res = await fetch(`/api/projects/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -102,9 +102,10 @@ export default function ProjectsPage() {
     {
       accessorKey: 'imageUrl',
       header: 'Image',
-      cell: ({ row }) => (
+      cell: ({ row }) =>
+        // eslint-disable-next-line @next/next/no-img-element
          <img src={row.original.imageUrl} alt="Project" className="w-10 h-10 object-cover rounded" />
-      )
+
     },
     {
       id: 'actions',
@@ -133,7 +134,7 @@ export default function ProjectsPage() {
                     <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This will permanently delete the project "{project.title}".
+                            This will permanently delete the project &ldquo;{project.title}&rdquo;.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -156,7 +157,7 @@ export default function ProjectsPage() {
         <h2 className="text-2xl font-bold">
           {editingProject ? 'Edit Project' : 'New Project'}
         </h2>
-        <div className="max-w-2xl bg-card p-6 rounded-lg border">
+        <div className="w-full rounded-lg border bg-card p-6">
             <ProjectForm
               initialData={editingProject}
               isLoading={createMutation.isPending || updateMutation.isPending}

@@ -14,7 +14,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog"
 import { Button } from '@/components/ui/button';
-import { Trash2, AlertCircle, Eye, Paperclip, Mail, MailOpen } from 'lucide-react';
+import { Trash2, Eye, Paperclip, Mail, MailOpen } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import {

@@ -41,9 +41,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${sans.variable} ${mono.variable}`}>
       <body>
-        <Providers authEnabled={Boolean(process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET)}>
+        <Providers>
           {children}
           <Toaster />
         </Providers>

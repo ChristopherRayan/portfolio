@@ -12,7 +12,7 @@ export default async function RecognitionPage() {
   return (
     <div className="container pb-24 pt-14 md:pt-20">
       <SectionHeader as="h1" eyebrow="Recognition" title="Awards & events" description="Competitions I’ve won and events I’ve taken part in, with photos and the original coverage." />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">
         {items.map(item => <RecognitionCard key={item.slug} item={item} />)}
       </div>
     </div>

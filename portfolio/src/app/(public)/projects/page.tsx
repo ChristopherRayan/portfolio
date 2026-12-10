@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ProjectCard, SectionHeader } from '@/components/public/ui';
-import { getPublicProjects } from '@/lib/public-data';
+import { getProjectAwardBadges, getPublicProjects } from '@/lib/public-data';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
-  const [{ category }, projects] = await Promise.all([searchParams, getPublicProjects()]);
+  const [{ category }, projects, badges] = await Promise.all([searchParams, getPublicProjects(), getProjectAwardBadges()]);
   const categories = [...new Set(projects.map(project => project.category).filter(Boolean))];
   const active = category && categories.includes(category) ? category : null;
   const shown = active ? projects.filter(project => project.category === active) : projects;
@@ -33,8 +33,8 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
         </nav>
       )}
       {shown.length ? (
-        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index < 3} />)}
+        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">
+          {shown.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index < 3} badge={badges[project.slug]} />)}
         </div>
       ) : (
         <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">

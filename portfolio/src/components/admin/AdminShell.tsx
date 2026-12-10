@@ -169,7 +169,7 @@ export function AdminShell({
           <span className="ml-4 font-bold">Menu</span>
         </header>
         
-        <main className="flex-1 p-6 md:p-8 overflow-y-auto w-full max-w-7xl mx-auto">
+        <main className="w-full flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

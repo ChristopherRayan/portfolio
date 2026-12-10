@@ -29,7 +29,7 @@ export function ArticleBody({ html }: { html: string }) {
     <>
       <div
         ref={contentRef}
-        className="rich-text-content prose prose-lg max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl"
+        className="rich-text-content prose prose-lg max-w-[75ch] dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl"
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <dialog

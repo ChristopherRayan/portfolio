@@ -126,3 +126,12 @@ export async function getPublicAchievement(slug: string) {
 export async function getAchievementsForProject(slug: string) {
   return (await getPublicAchievements()).filter(item => item.project === slug);
 }
+
+/** Short award label per project slug, e.g. { msambizi: '2 awards' }. */
+export async function getProjectAwardBadges() {
+  const counts = new Map<string, number>();
+  for (const item of await getPublicAchievements()) {
+    if (item.kind === 'award' && item.project) counts.set(item.project, (counts.get(item.project) || 0) + 1);
+  }
+  return Object.fromEntries([...counts].map(([slug, count]) => [slug, count === 1 ? 'Award-winning' : `${count} awards`]));
+}

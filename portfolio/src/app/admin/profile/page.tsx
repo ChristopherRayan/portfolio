@@ -18,7 +18,7 @@ export default function ProfilePage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async (data: any) => {
+    mutationFn: async (data: unknown) => {
       const res = await fetch('/api/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -37,7 +37,7 @@ export default function ProfilePage() {
   if (isFetching) return <div>Loading profile...</div>;
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6">
       <div>
         <h2 className="text-3xl font-bold tracking-tight">Profile & Bio</h2>
         <p className="text-muted-foreground">

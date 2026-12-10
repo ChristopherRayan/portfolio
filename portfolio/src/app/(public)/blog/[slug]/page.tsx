@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { MediaFrame } from '@/components/public/MediaFrame';
+import { site } from '@/lib/site';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ArticleBody, ShareActions } from '@/components/public/ArticleBody';
 import { PostCard } from '@/components/public/ui';
 import { getPublicPost, getRelatedPosts } from '@/lib/public-data';
@@ -32,30 +33,29 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="pb-24">
-      <div className="container max-w-3xl pt-10 md:pt-14">
+      <div className="container pt-10 md:pt-14">
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />All articles
         </Link>
-        <header className="mt-10">
+        <header className="mt-8 max-w-5xl">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">
             <span className="text-primary">{post.category}</span>
             {post.createdAt && <time dateTime={new Date(post.createdAt).toISOString()}>{format(new Date(post.createdAt), 'MMMM d, yyyy')}</time>}
             <span>{minutes} min read</span>
           </p>
-          <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{post.title}</h1>
+          <h1 className="mt-4 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.03em]">{post.title}</h1>
           {post.excerpt && <p className="mt-5 text-xl leading-relaxed text-muted-foreground">{post.excerpt}</p>}
         </header>
       </div>
 
       {post.coverImage && (
-        <div className="container mt-10 max-w-4xl">
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-border bg-muted">
-            <Image src={post.coverImage} alt="" fill preload sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
-          </div>
+        <div className="container mt-10">
+          <MediaFrame src={post.coverImage} preload zoom={false} sizes="100vw" className="aspect-[16/9] rounded-3xl border border-border xl:aspect-[21/9]" />
         </div>
       )}
 
-      <div className="container mt-12 max-w-3xl">
+      <div className="container mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 2xl:gap-24">
+        <div className="min-w-0">
         <ArticleBody html={post.content} />
         <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
           {!!post.tags?.length && (
@@ -65,12 +65,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )}
           <ShareActions title={post.title} />
         </footer>
+        </div>
+        <aside className="h-fit space-y-4 rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24">
+          <p className="eyebrow">About the author</p>
+          <p className="font-semibold">{site.name}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{site.role} in Malawi, building AI-powered learning tools and modern web applications.</p>
+          <Link href="/contact" className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-primary">Get in touch <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+        </aside>
       </div>
 
       {related.length > 0 && (
         <aside className="container mt-24" aria-labelledby="related-heading">
           <h2 id="related-heading" className="eyebrow mb-2">Keep reading</h2>
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
             {related.map(item => <PostCard key={String(item._id)} post={item} />)}
           </div>
         </aside>

@@ -4,13 +4,13 @@ import { ArrowUpRight, Award, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactCta } from '@/components/public/ContactCta';
 import { PostCard, ProjectCard, RecognitionCard, SectionHeader, SocialLinks, TextLink } from '@/components/public/ui';
-import { getFeaturedProjects, getPublicAchievements, getPublicPosts, getPublicProfile, getPublicServices } from '@/lib/public-data';
+import { getFeaturedProjects, getProjectAwardBadges, getPublicAchievements, getPublicPosts, getPublicProfile, getPublicServices } from '@/lib/public-data';
 import { getIconComponent } from '@/lib/iconMap';
 import { site } from '@/lib/site';
 
 export default async function HomePage() {
-  const [profile, projects, services, posts, recognition] = await Promise.all([
-    getPublicProfile(), getFeaturedProjects(3), getPublicServices(), getPublicPosts(), getPublicAchievements(),
+  const [profile, projects, services, posts, recognition, badges] = await Promise.all([
+    getPublicProfile(), getFeaturedProjects(3), getPublicServices(), getPublicPosts(), getPublicAchievements(), getProjectAwardBadges(),
   ]);
   const awards = recognition.filter(item => item.kind === 'award' && item.featured).slice(0, 2);
   const portrait = profile.heroImageUrl || profile.profileImageUrl;
@@ -30,40 +30,42 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c') }} />
 
-      <section className="container grid items-center gap-12 pb-20 pt-14 md:grid-cols-[1fr_320px] md:gap-16 md:pb-28 md:pt-24 lg:grid-cols-[1fr_380px]">
-        <div>
-          <p className="eyebrow">Based in {profile.location}</p>
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+      <section className="container grid items-center gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(300px,420px)] lg:gap-16 2xl:grid-cols-[minmax(0,1fr)_480px] 2xl:gap-24">
+        <div className="min-w-0">
+          <p className="eyebrow">{profile.title} · {profile.location}</p>
+          <h1 className="mt-5 text-[clamp(2.6rem,6.4vw,7rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
             {profile.name}
           </h1>
-          <p className="mt-4 text-xl text-muted-foreground sm:text-2xl">{profile.title}</p>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/85">{profile.bio}</p>
-          {awards.length > 0 && (
-            <ul className="mt-6 space-y-2" aria-label="Recent awards">
-              {awards.map(item => (
-                <li key={item.slug}>
-                  <Link href={`/recognition/${item.slug}`} className="group inline-flex items-start gap-2.5 text-sm hover:text-primary">
-                    <Award aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span><span className="font-medium">{item.award?.split(' — ')[0]}</span><span className="text-muted-foreground group-hover:text-primary"> · {item.event}</span></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl 2xl:max-w-3xl 2xl:text-2xl">{profile.bio}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg"><Link href="/projects">View my work <ArrowUpRight aria-hidden="true" /></Link></Button>
             {profile.cvUrl && (
               <Button asChild size="lg" variant="outline">
                 <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer"><Download aria-hidden="true" />Résumé</a>
               </Button>
             )}
+            <SocialLinks links={profile.socialLinks} className="sm:ml-2" />
           </div>
-          <SocialLinks links={profile.socialLinks} className="mt-8" />
+          {awards.length > 0 && (
+            <ul className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2" aria-label="Recent awards">
+              {awards.map(item => (
+                <li key={item.slug}>
+                  <Link href={`/recognition/${item.slug}`} className="group flex h-full items-start gap-3 rounded-xl border border-border bg-card/60 p-4 transition-colors hover:border-primary/50">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Award aria-hidden="true" className="h-[18px] w-[18px]" /></span>
+                    <span className="min-w-0">
+                      <span className="block font-medium leading-snug group-hover:text-primary">{item.award?.split(' — ')[0]}</span>
+                      <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{item.event}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         {portrait && (
-          <div className="relative mx-auto w-full max-w-[300px] md:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted">
-              <Image src={portrait} alt={`Portrait of ${profile.name}`} fill preload sizes="(max-width: 767px) 300px, 380px" className="object-cover object-top" />
+          <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:mx-0 lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-muted">
+              <Image src={portrait} alt={`Portrait of ${profile.name}`} fill preload sizes="(max-width: 1023px) 360px, 480px" className="object-cover object-top" />
             </div>
           </div>
         )}
@@ -77,8 +79,8 @@ export default async function HomePage() {
             description="A few things I’ve designed and developed, with notes on the problems they solve and how they work."
             action={<TextLink href="/projects">All projects</TextLink>}
           />
-          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index === 0} />)}
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">
+            {projects.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index === 0} badge={badges[project.slug]} />)}
           </div>
         </div>
       </section>
@@ -92,7 +94,7 @@ export default async function HomePage() {
               description="Msambizi, the AI teaching platform I help build, has won at university and national level."
               action={<TextLink href="/recognition">All recognition</TextLink>}
             />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">
               {[...recognition].sort((a, b) => Number(b.kind === 'award') - Number(a.kind === 'award')).slice(0, 3).map(item => <RecognitionCard key={item.slug} item={item} />)}
             </div>
           </div>

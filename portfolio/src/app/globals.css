@@ -247,11 +247,11 @@ img[data-text-align="center"],
 }
 
 @utility container {
+  /* Near full-bleed: small responsive gutters, capped only on ultra-wide screens. */
   width: 100%;
-  max-width: 1120px;
+  max-width: 1920px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) { padding-inline: 2rem; }
+  padding-inline: clamp(1rem, 3vw, 3rem);
 }
 
 /* Small mono label used above section headings. */

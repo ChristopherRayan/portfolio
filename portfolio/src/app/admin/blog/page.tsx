@@ -37,7 +37,7 @@ export default function BlogPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: async (data: any) => {
+    mutationFn: async (data: unknown) => {
       const res = await fetch('/api/blog', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -55,7 +55,7 @@ export default function BlogPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+    mutationFn: async ({ id, data }: { id: string; data: unknown }) => {
       const res = await fetch(`/api/blog/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -132,7 +132,7 @@ export default function BlogPage() {
                     <AlertDialogHeader>
                         <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                         <AlertDialogDescription>
-                            This will permanently delete the post "{post.title}".
+                            This will permanently delete the post &ldquo;{post.title}&rdquo;.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -155,7 +155,7 @@ export default function BlogPage() {
         <h2 className="text-2xl font-bold">
           {editingPost ? 'Edit Post' : 'New Post'}
         </h2>
-        <div className="max-w-4xl bg-card p-6 rounded-lg border">
+        <div className="w-full rounded-lg border bg-card p-6">
             <BlogForm
               initialData={editingPost}
               isLoading={createMutation.isPending || updateMutation.isPending}

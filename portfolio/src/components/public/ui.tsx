@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Github, Linkedin, Facebook, Instagram, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, Github, Linkedin, Facebook, Instagram, Mail } from 'lucide-react';
+import { MediaFrame } from '@/components/public/MediaFrame';
 import { format } from 'date-fns';
 import type { IProject } from '@/models/Project';
 import type { IBlog } from '@/models/Blog';
@@ -35,32 +35,42 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
   );
 }
 
-export function ProjectCard({ project, priority = false }: { project: IProject; priority?: boolean }) {
+export function ProjectCard({ project, priority = false, badge }: { project: IProject; priority?: boolean; badge?: string }) {
   const href = `/projects/${project.slug || project._id}`;
+  const tech = project.technologies || [];
   return (
-    <article className="group relative flex flex-col">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-muted">
-        <Image
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/30">
+      <div className="relative">
+        <MediaFrame
           src={project.imageUrl || '/programming_bg_v2.png'}
-          alt=""
-          fill
+          sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 640px"
           preload={priority}
-          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 360px"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="aspect-[16/10] border-b border-border"
         />
+        {badge && (
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-background/90 px-3 py-1 text-xs font-medium shadow-sm backdrop-blur">
+            <Award aria-hidden="true" className="h-3.5 w-3.5 text-primary" />{badge}
+          </span>
+        )}
       </div>
-      <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
-        <span className="font-mono uppercase tracking-wider">{project.category || 'Development'}</span>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="font-mono text-xs uppercase tracking-wider text-primary">{project.category || 'Development'}</p>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight">
+          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-2xl focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-2 line-clamp-3 leading-relaxed text-muted-foreground">{project.description}</p>
+        {tech.length > 0 && (
+          <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+            {tech.slice(0, 4).map(item => <li key={item} className="rounded-md bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground">{item}</li>)}
+            {tech.length > 4 && <li className="rounded-md px-1 py-1 font-mono text-[11px] text-muted-foreground">+{tech.length - 4}</li>}
+          </ul>
+        )}
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-foreground transition-colors group-hover:text-primary" aria-hidden="true">
+          View case study <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
       </div>
-      <h3 className="mt-2 text-xl font-semibold tracking-tight">
-        <Link href={href} className="after:absolute after:inset-0 group-hover:text-primary">{project.title}</Link>
-      </h3>
-      <p className="mt-2 line-clamp-2 leading-relaxed text-muted-foreground">{project.description}</p>
-      {!!project.technologies?.length && (
-        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground" aria-label="Technologies">
-          {project.technologies.slice(0, 4).map(tech => <li key={tech}>{tech}</li>)}
-        </ul>
-      )}
     </article>
   );
 }
@@ -114,13 +124,11 @@ const kindLabel: Record<string, string> = { award: 'Award', event: 'Event', cert
 export function RecognitionCard({ item }: { item: RecognitionItem }) {
   const cover = item.images?.[0];
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/30">
       {cover ? (
-        <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-          <Image src={cover.url} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 360px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-        </div>
+        <MediaFrame src={cover.url} sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 640px" className="aspect-[16/10] border-b border-border" />
       ) : (
-        <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-[#1c1a17] p-6 text-[#f5f3ef] ring-1 ring-inset ring-white/5">
+        <div className="relative flex aspect-[16/10] flex-col justify-between overflow-hidden border-b border-border bg-[#1c1a17] p-6 text-[#f5f3ef]">
           <span aria-hidden="true" className="h-1 w-10 rounded-full bg-[#e7c46a]" />
           <p className="text-2xl font-semibold leading-tight tracking-tight">{item.event}</p>
           <span aria-hidden="true" className="absolute -right-6 -top-6 h-28 w-28 rounded-full border border-white/15" />
@@ -133,7 +141,7 @@ export function RecognitionCard({ item }: { item: RecognitionItem }) {
           <time dateTime={new Date(item.date).toISOString()}>{format(new Date(item.date), 'MMM yyyy')}</time>
         </p>
         <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight">
-          <Link href={`/recognition/${item.slug}`} className="after:absolute after:inset-0 group-hover:text-primary">{item.title}</Link>
+          <Link href={`/recognition/${item.slug}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-primary focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring">{item.title}</Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
       </div>
