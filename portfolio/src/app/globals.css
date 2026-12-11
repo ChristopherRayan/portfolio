@@ -148,8 +148,13 @@ img[data-text-align="center"],
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-stat: var(--font-bebas), var(--font-dm-sans), sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Card elevation, shared by every surface on the site. */
+  --shadow-card: 0 2px 8px 0 rgb(0 0 0 / 0.08);
+  --shadow-card-hover: 0 14px 32px -8px rgb(0 0 0 / 0.16), 0 2px 8px 0 rgb(0 0 0 / 0.06);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -181,8 +186,8 @@ img[data-text-align="center"],
  * Light mode uses a deeper bronze so accent text keeps WCAG AA contrast on white.
  */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.99 0.002 85);
+  --radius: 6px;
+  --background: oklch(0.977 0.008 80);
   --foreground: oklch(0.21 0.008 60);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.008 60);
@@ -190,15 +195,15 @@ img[data-text-align="center"],
   --popover-foreground: oklch(0.21 0.008 60);
   --primary: oklch(0.5 0.115 62);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.965 0.004 80);
+  --secondary: oklch(0.95 0.01 80);
   --secondary-foreground: oklch(0.21 0.008 60);
-  --muted: oklch(0.965 0.004 80);
+  --muted: oklch(0.95 0.01 80);
   --muted-foreground: oklch(0.48 0.01 60);
-  --accent: oklch(0.955 0.012 80);
+  --accent: oklch(0.94 0.016 80);
   --accent-foreground: oklch(0.21 0.008 60);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.006 80);
-  --input: oklch(0.89 0.006 80);
+  --border: oklch(0.915 0.006 80);
+  --input: oklch(0.88 0.008 80);
   --ring: oklch(0.5 0.115 62);
   --chart-1: oklch(0.5 0.115 62);
   --chart-2: oklch(0.62 0.1 62);
@@ -239,7 +244,9 @@ img[data-text-align="center"],
     line-height: 1.6;
     font-feature-settings: "ss01", "cv11";
   }
-  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+  /* Public site: Playfair Display headings over DM Sans body text. */
+  .site :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 700; }
   p { text-wrap: pretty; }
   button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -254,11 +261,12 @@ img[data-text-align="center"],
   padding-inline: clamp(1rem, 3vw, 3rem);
 }
 
-/* Small mono label used above section headings. */
+/* Small uppercase label used above section headings. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--primary);
 }
@@ -266,4 +274,12 @@ img[data-text-align="center"],
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Standard surface: white card, hairline border, soft shadow, 6px corners. */
+@utility surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
 }

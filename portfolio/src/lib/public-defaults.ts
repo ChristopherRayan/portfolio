@@ -17,6 +17,16 @@ export const defaultProfile = {
   socialLinks: {} as Record<string, string | undefined>,
   experience: [
     {
+      role: 'Junior Software Engineer (Intern)',
+      company: 'TechNix Africa',
+      period: '2026',
+      highlights: [
+        'Lead engineer on Msambizi, an AI teaching and learning platform for universities and colleges: designed and built it from the ground up, including its architecture, interface and most of its features.',
+        'Presented Msambizi at Mzuzu University’s Open Innovation Day (overall winner) and the Motion National Finals (Best Innovator).',
+        'Exhibited at the TNM Malawi AI Summit 2026 in Lilongwe.',
+      ],
+    },
+    {
       role: 'Web Developer & Network Administrator',
       company: 'Mzuzu University ICT Directorate',
       period: '5 months',

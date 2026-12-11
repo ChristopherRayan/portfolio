@@ -35,7 +35,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           {shown.map(post => <PostCard key={String(post._id)} post={post} />)}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
+        <div className="rounded-lg border border-dashed border-border px-6 py-16 text-center">
           <h2 className="text-xl font-semibold">No articles yet</h2>
           <p className="mt-3 text-muted-foreground">Articles will appear here once they’re published.</p>
         </div>

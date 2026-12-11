@@ -35,7 +35,7 @@ export function Navigation({ items, brand }: { items: NavItem[]; brand: string }
   return (
     <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="font-mono text-sm font-medium tracking-tight">
+        <Link href="/" className="font-display text-xl font-bold tracking-tight">
           {brand}<span className="text-primary">.</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-4">

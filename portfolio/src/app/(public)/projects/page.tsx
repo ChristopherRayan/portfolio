@@ -37,7 +37,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
           {shown.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index < 3} badge={badges[project.slug]} />)}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center">
+        <div className="rounded-lg border border-dashed border-border px-6 py-16 text-center">
           <h2 className="text-xl font-semibold">Case studies are on their way</h2>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">In the meantime, I’m happy to walk you through my work directly.</p>
           <Link href="/contact" className="mt-5 inline-block font-medium text-primary">Get in touch →</Link>

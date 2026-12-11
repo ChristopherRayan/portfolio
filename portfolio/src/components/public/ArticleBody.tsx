@@ -29,14 +29,14 @@ export function ArticleBody({ html }: { html: string }) {
     <>
       <div
         ref={contentRef}
-        className="rich-text-content prose prose-lg max-w-[75ch] dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-a:underline-offset-4 prose-img:rounded-xl prose-pre:rounded-xl"
+        className="rich-text-content prose prose-lg max-w-[75ch] dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-a:underline-offset-4 prose-img:rounded-lg prose-pre:rounded-lg"
         dangerouslySetInnerHTML={{ __html: html }}
       />
       <dialog
         ref={dialogRef}
         onClose={() => setImage(null)}
         onClick={event => event.target === dialogRef.current && dialogRef.current?.close()}
-        className="m-auto max-h-[92vh] max-w-[92vw] rounded-xl outline-none focus-visible:outline-none border border-border bg-card p-0 backdrop:bg-background/80 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[92vh] max-w-[92vw] rounded-lg outline-none focus-visible:outline-none border border-border bg-card p-0 backdrop:bg-background/80 backdrop:backdrop-blur-sm"
       >
         {image && (
           <div className="relative">

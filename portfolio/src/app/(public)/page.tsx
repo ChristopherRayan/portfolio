@@ -33,7 +33,7 @@ export default async function HomePage() {
       <section className="container grid items-center gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(300px,420px)] lg:gap-16 2xl:grid-cols-[minmax(0,1fr)_480px] 2xl:gap-24">
         <div className="min-w-0">
           <p className="eyebrow">{profile.title} · {profile.location}</p>
-          <h1 className="mt-5 text-[clamp(2.6rem,6.4vw,7rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
+          <h1 className="mt-5 text-[clamp(2.6rem,6.4vw,7rem)] font-semibold leading-[0.98] tracking-[-0.01em]">
             {profile.name}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl 2xl:max-w-3xl 2xl:text-2xl">{profile.bio}</p>
@@ -50,7 +50,7 @@ export default async function HomePage() {
             <ul className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-2" aria-label="Recent awards">
               {awards.map(item => (
                 <li key={item.slug}>
-                  <Link href={`/recognition/${item.slug}`} className="group flex h-full items-start gap-3 rounded-xl border border-border bg-card/60 p-4 transition-colors hover:border-primary/50">
+                  <Link href={`/recognition/${item.slug}`} className="group flex h-full items-start gap-3 rounded-lg border border-border bg-card p-4 shadow-card transition-all hover:border-primary/50 hover:shadow-card-hover">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><Award aria-hidden="true" className="h-[18px] w-[18px]" /></span>
                     <span className="min-w-0">
                       <span className="block font-medium leading-snug group-hover:text-primary">{item.award?.split(' — ')[0]}</span>
@@ -64,7 +64,7 @@ export default async function HomePage() {
         </div>
         {portrait && (
           <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:mx-0 lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-muted">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-muted shadow-card">
               <Image src={portrait} alt={`Portrait of ${profile.name}`} fill preload sizes="(max-width: 1023px) 360px, 480px" className="object-cover object-top" />
             </div>
           </div>
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <section id="services" className="border-t border-border bg-muted/40">
         <div className="container py-20 md:py-28">
           <SectionHeader eyebrow="What I do" title="Where I can help" action={<TextLink href="/about">More about me</TextLink>} />
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-card sm:grid-cols-2 lg:grid-cols-3">
             {services.slice(0, 6).map(service => {
               const Icon = getIconComponent(service.icon);
               return (

@@ -55,7 +55,7 @@ function Items({ items }: { items: { title: string; description: string }[] }) {
   return (
     <dl className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
       {items.map((item, index) => (
-        <div key={index} className="rounded-xl border border-border bg-card p-5">
+        <div key={index} className="rounded-lg border border-border bg-card shadow-card p-5">
           <dt className="font-semibold">{item.title}</dt>
           <dd className="mt-1.5 leading-relaxed text-muted-foreground">{item.description}</dd>
         </div>
@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </Link>
         <header className="mt-8 max-w-5xl">
           {project.category && <p className="eyebrow">{project.category}</p>}
-          <h1 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">{project.title}</h1>
+          <h1 className="mt-3 text-[clamp(2.5rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.01em]">{project.title}</h1>
           <p className="mt-5 text-xl leading-relaxed text-muted-foreground 2xl:text-2xl">{project.subtitle || project.description}</p>
           {links}
         </header>
@@ -105,12 +105,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {project.imageUrl && (
         <div className="container mt-10 md:mt-12">
-          <MediaFrame src={project.imageUrl} alt={`${project.title} preview`} preload zoom={false} sizes="100vw" className="mx-auto aspect-[16/10] w-full max-w-[1400px] rounded-2xl border border-border shadow-xl shadow-black/5 sm:rounded-3xl" />
+          <MediaFrame src={project.imageUrl} alt={`${project.title} preview`} preload zoom={false} sizes="100vw" className="mx-auto aspect-[16/10] w-full max-w-[1400px] rounded-lg border border-border shadow-card" />
         </div>
       )}
 
       <div className="container mt-14 grid gap-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 2xl:grid-cols-[minmax(0,1fr)_400px] 2xl:gap-24">
-      <aside className="order-first h-fit space-y-6 rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:order-last">
+      <aside className="order-first h-fit space-y-6 rounded-lg border border-border bg-card shadow-card p-6 lg:sticky lg:top-24 lg:order-last">
         {facts.length > 0 && (
           <dl className="grid grid-cols-2 gap-4 lg:grid-cols-1">
             {facts.map(([label, value]) => (
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div>
             <p className="eyebrow">Built with</p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {project.technologies.map(item => <li key={item} className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground">{item}</li>)}
+              {project.technologies.map(item => <li key={item} className="rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">{item}</li>)}
             </ul>
           </div>
         )}

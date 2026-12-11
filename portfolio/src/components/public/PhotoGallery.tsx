@@ -82,7 +82,7 @@ export function PhotoGallery({ photos, className, aspect = 'aspect-[4/3]' }: { p
             </div>
             <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
               <span>{current.caption}</span>
-              <span className="shrink-0 font-mono text-xs">{(index ?? 0) + 1} / {photos.length}</span>
+              <span className="shrink-0 text-xs tabular-nums">{(index ?? 0) + 1} / {photos.length}</span>
             </figcaption>
             <Button size="icon" variant="secondary" aria-label="Close" className="absolute right-2 top-2 rounded-full" onClick={() => dialogRef.current?.close()}><X /></Button>
             {photos.length > 1 && (

@@ -38,19 +38,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />All articles
         </Link>
         <header className="mt-8 max-w-5xl">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             <span className="text-primary">{post.category}</span>
             {post.createdAt && <time dateTime={new Date(post.createdAt).toISOString()}>{format(new Date(post.createdAt), 'MMMM d, yyyy')}</time>}
             <span>{minutes} min read</span>
           </p>
-          <h1 className="mt-4 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.03em]">{post.title}</h1>
+          <h1 className="mt-4 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.01em]">{post.title}</h1>
           {post.excerpt && <p className="mt-5 text-xl leading-relaxed text-muted-foreground">{post.excerpt}</p>}
         </header>
       </div>
 
       {post.coverImage && (
         <div className="container mt-10">
-          <MediaFrame src={post.coverImage} preload zoom={false} sizes="100vw" className="aspect-[16/9] rounded-3xl border border-border xl:aspect-[21/9]" />
+          <MediaFrame src={post.coverImage} preload zoom={false} sizes="100vw" className="aspect-[16/9] rounded-lg border border-border shadow-card xl:aspect-[21/9]" />
         </div>
       )}
 
@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <ShareActions title={post.title} />
         </footer>
         </div>
-        <aside className="h-fit space-y-4 rounded-2xl border border-border bg-card p-6 lg:sticky lg:top-24">
+        <aside className="h-fit space-y-4 rounded-lg border border-border bg-card shadow-card p-6 lg:sticky lg:top-24">
           <p className="eyebrow">About the author</p>
           <p className="font-semibold">{site.name}</p>
           <p className="text-sm leading-relaxed text-muted-foreground">{site.role} in Malawi, building AI-powered learning tools and modern web applications.</p>

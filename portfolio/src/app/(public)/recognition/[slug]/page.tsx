@@ -42,10 +42,10 @@ export default async function RecognitionDetailPage({ params }: { params: Promis
         </Link>
         <header className="mt-8 max-w-5xl">
           <p className="eyebrow">{item.kind === 'event' ? 'Event' : 'Award'}</p>
-          <h1 className="mt-3 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.03em]">{item.title}</h1>
+          <h1 className="mt-3 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.01em]">{item.title}</h1>
           <p className="mt-5 text-xl leading-relaxed text-muted-foreground 2xl:text-2xl">{item.summary}</p>
         </header>
-        <dl className="mt-10 flex flex-wrap gap-px overflow-hidden rounded-2xl border border-border bg-border">
+        <dl className="mt-10 flex flex-wrap gap-px overflow-hidden rounded-lg border border-border bg-border shadow-card">
           {facts.map(([label, value]) => (
             <div key={label} className="min-w-0 flex-1 basis-[calc(50%-1px)] bg-card p-4 sm:basis-[calc(33.333%-1px)] sm:p-5 xl:basis-0">
               <dt className="eyebrow">{label}</dt>
@@ -73,7 +73,7 @@ export default async function RecognitionDetailPage({ params }: { params: Promis
 
         <aside className="h-fit space-y-6 lg:sticky lg:top-24">
           {project && (
-            <div className="rounded-2xl border border-border bg-card p-6">
+            <div className="rounded-lg border border-border bg-card shadow-card p-6">
               <p className="eyebrow">The project</p>
               <p className="mt-2 text-lg font-semibold">{project.title}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
@@ -81,7 +81,7 @@ export default async function RecognitionDetailPage({ params }: { params: Promis
             </div>
           )}
           {!!item.sources?.length && (
-            <section aria-labelledby="coverage" className="rounded-2xl border border-border bg-card p-6">
+            <section aria-labelledby="coverage" className="rounded-lg border border-border bg-card shadow-card p-6">
               <h2 id="coverage" className="eyebrow">Coverage</h2>
               <ul className="mt-3 divide-y divide-border">
                 {item.sources.map(source => (

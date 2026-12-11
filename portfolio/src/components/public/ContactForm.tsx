@@ -136,7 +136,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+    <div className="rounded-lg border border-border bg-card shadow-card p-6 sm:p-8">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} aria-busy={isSubmitting || isUploading} className="space-y-6">
               <FormField

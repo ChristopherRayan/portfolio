@@ -5,13 +5,13 @@ import { Button } from '@/components/ui/button';
 export function ContactCta({ email }: { email: string }) {
   return (
     <section className="container py-16 md:py-24">
-      <div className="relative overflow-hidden rounded-3xl bg-[#1c1a17] px-6 py-12 text-[#f5f3ef] sm:px-10 md:py-16 lg:px-16">
+      <div className="relative overflow-hidden rounded-lg bg-[#1c1a17] px-6 py-12 text-[#f5f3ef] sm:px-10 md:py-16 lg:px-16">
         <span aria-hidden="true" className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
         <span aria-hidden="true" className="absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full border border-white/5" />
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#e7c46a]">Contact</p>
-            <h2 className="mt-3 text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Have a project or a role in mind?</h2>
+            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#e7c46a]">Contact</p>
+            <h2 className="mt-3 text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.01em]">Have a project or a role in mind?</h2>
             <p className="mt-4 text-lg leading-relaxed text-[#f5f3ef]/70">
               Whether it’s a freelance project or a full-time role, tell me what you’re working on and I’ll get back to you.
             </p>

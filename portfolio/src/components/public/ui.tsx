@@ -39,7 +39,7 @@ export function ProjectCard({ project, priority = false, badge }: { project: IPr
   const href = `/projects/${project.slug || project._id}`;
   const tech = project.technologies || [];
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/30">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 shadow-card hover:shadow-card-hover">
       <div className="relative">
         <MediaFrame
           src={project.imageUrl || '/programming_bg_v2.png'}
@@ -54,17 +54,17 @@ export function ProjectCard({ project, priority = false, badge }: { project: IPr
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="font-mono text-xs uppercase tracking-wider text-primary">{project.category || 'Development'}</p>
+        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-primary">{project.category || 'Development'}</p>
         <h3 className="mt-2 text-xl font-semibold tracking-tight">
-          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-2xl focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring">
+          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none after:rounded-lg focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring">
             {project.title}
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 leading-relaxed text-muted-foreground">{project.description}</p>
         {tech.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
-            {tech.slice(0, 4).map(item => <li key={item} className="rounded-md bg-muted px-2 py-1 font-mono text-[11px] text-muted-foreground">{item}</li>)}
-            {tech.length > 4 && <li className="rounded-md px-1 py-1 font-mono text-[11px] text-muted-foreground">+{tech.length - 4}</li>}
+            {tech.slice(0, 4).map(item => <li key={item} className="rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">{item}</li>)}
+            {tech.length > 4 && <li className="rounded-md px-1 py-1 text-xs font-medium text-muted-foreground">+{tech.length - 4}</li>}
           </ul>
         )}
         <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-foreground transition-colors group-hover:text-primary" aria-hidden="true">
@@ -78,7 +78,7 @@ export function ProjectCard({ project, priority = false, badge }: { project: IPr
 export function PostCard({ post }: { post: IBlog }) {
   return (
     <article className="group relative flex flex-col border-t border-border pt-6">
-      <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+      <div className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
         <span className="text-primary">{post.category}</span>
         {post.createdAt && <time dateTime={new Date(post.createdAt).toISOString()}>{format(new Date(post.createdAt), 'MMM d, yyyy')}</time>}
       </div>
@@ -124,7 +124,7 @@ const kindLabel: Record<string, string> = { award: 'Award', event: 'Event', cert
 export function RecognitionCard({ item }: { item: RecognitionItem }) {
   const cover = item.images?.[0];
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/30">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 shadow-card hover:shadow-card-hover">
       {cover ? (
         <MediaFrame src={cover.url} sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 640px" className="aspect-[16/10] border-b border-border" />
       ) : (
@@ -136,12 +136,12 @@ export function RecognitionCard({ item }: { item: RecognitionItem }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
-        <p className="flex flex-wrap items-center gap-x-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+        <p className="flex flex-wrap items-center gap-x-3 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           <span className="text-primary">{kindLabel[item.kind] || 'Award'}</span>
           <time dateTime={new Date(item.date).toISOString()}>{format(new Date(item.date), 'MMM yyyy')}</time>
         </p>
         <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight">
-          <Link href={`/recognition/${item.slug}`} className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-primary focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring">{item.title}</Link>
+          <Link href={`/recognition/${item.slug}`} className="after:absolute after:inset-0 after:rounded-lg group-hover:text-primary focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-ring">{item.title}</Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
       </div>
