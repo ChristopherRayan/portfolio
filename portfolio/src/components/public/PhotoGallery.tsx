@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { MediaFrame } from './MediaFrame';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -52,12 +53,11 @@ export function PhotoGallery({ photos, className }: { photos: Photo[]; className
                 className={cn('group relative block w-full overflow-hidden rounded-lg border border-border bg-muted', featured ? 'aspect-[4/3] sm:aspect-auto sm:h-full' : 'aspect-[4/3]')}
                 aria-label={`View photo: ${photo.caption || `photo ${i + 1}`}`}
               >
-                <Image
+                <MediaFrame
                   src={photo.url}
                   alt={photo.caption || ''}
-                  fill
                   sizes={featured ? '(max-width: 640px) 100vw, 66vw' : '(max-width: 640px) 50vw, 33vw'}
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="absolute inset-0"
                 />
                 {[moreMobile && 'flex sm:hidden', moreDesktop && 'hidden sm:flex'].map((visibility, k) => visibility && (
                   <span key={k} className={cn('absolute inset-0 items-center justify-center bg-black/55 text-2xl font-semibold text-white', visibility)}>

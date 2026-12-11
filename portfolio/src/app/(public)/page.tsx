@@ -91,7 +91,7 @@ export default async function HomePage() {
             <SectionHeader
               eyebrow="Recognition"
               title="Awards & events"
-              description="Msambizi, the AI teaching platform I help build, has won at university and national level."
+              description="Msambizi, the AI teaching platform I lead engineering on, has won at university and national level."
               action={<TextLink href="/recognition">All recognition</TextLink>}
             />
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">

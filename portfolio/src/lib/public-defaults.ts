@@ -7,7 +7,7 @@ export const defaultProfile = {
   title: 'Full Stack Web Developer',
   email: 'christopherayankuchawo@gmail.com',
   phone: '+265990018322',
-  location: 'Mzuzu, Malawi',
+  location: 'Lilongwe, Malawi',
   bio: 'I build fast, accessible web applications with React, Next.js and Node.js, and bring a background in networking and cybersecurity to every project.',
   professionalSummary:
     'Software engineer trained across the full development lifecycle, from system design to deployment. My BSc in ICT at Mzuzu University covers software engineering, algorithms, distributed systems, AI, network security and database design. At the university’s ICT Directorate I built web applications on the MERN stack and kept the campus network running.',
@@ -62,16 +62,18 @@ export const defaultServices = [
 ];
 
 import { msambiziProject } from '@/content/recognition';
+import { cabesProject } from '@/content/projects';
 
 export const localProjects = [
   msambiziProject,
+  cabesProject,
   {
     _id: 'local-fashion-connect', title: 'Fashion Connect', slug: 'fashion-connect',
     subtitle: 'Fashion on the web', category: 'Web Development', duration: '',
     description: 'A fashion website built with React, Node.js, and MongoDB.',
     longDescription: 'Fashion Connect brings fashion content into a web interface. The original project artwork is shown here.',
     technologies: ['React', 'Node.js', 'MongoDB'],
-    imageUrl: '/uploads/1767103343706-kq75i3txti.png', featured: true, order: 1,
+    imageUrl: '/uploads/1767103343706-kq75i3txti.png', featured: true, order: 2,
   },
   {
     _id: 'local-ebenezer-poster', title: 'Ebenezer Poster', slug: 'ebenezer-poster',
@@ -79,6 +81,6 @@ export const localProjects = [
     description: 'Promotional poster design created in Adobe Photoshop.',
     longDescription: 'A poster design exploring typography, visual hierarchy, and composition. View the original artwork below.',
     technologies: ['Adobe Photoshop'],
-    imageUrl: '/uploads/1767102939446-b6cgds98d3f.jpg', featured: true, order: 2,
+    imageUrl: '/uploads/1767102939446-b6cgds98d3f.jpg', featured: false, order: 3,
   },
 ];

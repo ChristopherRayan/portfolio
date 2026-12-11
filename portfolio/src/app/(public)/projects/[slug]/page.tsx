@@ -78,6 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const architecture = Object.entries(project.architecture || {}).filter(([, value]) => typeof value === 'string' && value.trim());
   const gallery = Object.entries(project.screenshots || {}).filter((entry): entry is [string, string] => typeof entry[1] === 'string' && !!entry[1]);
   const facts = [
+    project.role && ['Role', project.role],
     project.category && ['Type', project.category],
     project.duration && ['Timeline', project.duration],
   ].filter(Boolean) as [string, string][];

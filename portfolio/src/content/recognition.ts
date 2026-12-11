@@ -40,21 +40,26 @@ export const recognition = [
     _id: 'local-tnm-ai-summit-2026',
     slug: 'tnm-ai-summit-2026',
     kind: 'event' as const,
-    title: 'Attended the TNM AI Summit 2026',
-    award: 'Participant',
-    event: 'TNM AI Summit 2026',
+    title: 'Exhibitor at the TNM Malawi AI Summit 2026',
+    award: 'Exhibitor',
+    event: 'TNM Malawi AI Summit 2026',
     organiser: 'TNM',
     date: '2026-12-08',
     location: 'BICC, Lilongwe',
     project: '',
     featured: true,
     summary:
-      'Took part in Malawi’s first AI summit, hosted by TNM, where industry and government discussed building national AI capacity, data protection, and the infrastructure it needs.',
+      'Took part as an exhibitor at Malawi’s first AI summit, hosted by TNM, where industry and government discussed building national AI capacity, data protection, and the infrastructure it needs.',
     body: [
+      'I took part in the summit as an exhibitor, alongside the companies, institutions and innovators shaping how Malawi adopts AI.',
       'TNM hosted its inaugural AI Summit in Lilongwe, described as the country’s first AI summit. Discussions covered how Malawi can build AI capacity on smaller, cost-effective data centres, how AI is already used in services such as mobile lending, and the constraints the sector faces — from foreign exchange and power shortages to digital infrastructure.',
       'The Minister of ICT also stressed the importance of protecting personal data and privacy as AI adoption grows, and TNM committed to a secretariat and task forces to carry the summit’s action points forward.',
     ].join('\n\n'),
-    images: [],
+    images: [
+      { url: img('tnm-ai-summit-1'), caption: 'At the TNM Malawi AI Summit 2026' },
+      { url: img('tnm-ai-summit-2'), caption: 'Exhibitor at the summit in Lilongwe' },
+      { url: img('tnm-ai-summit-3'), caption: 'On the summit media wall' },
+    ],
     sources: [
       { label: 'Nyasa Times', url: 'https://www.nyasatimes.com/tnm-says-malawi-can-build-ai-from-small-data-centres-not-giant-projects/' },
       { label: 'Malawi24', url: 'https://malawi24.com/2026/12/09/forex-power-shortages-threaten-malawis-ai-ambitions/' },
@@ -77,7 +82,7 @@ export const recognition = [
     body: [
       'Mzuzu University’s Open Innovation Day, held under the theme “Engaging Minds and Empowering Futures through Creativity and Innovation for Wealth Creation”, showcased innovations across four sub-themes: sustainable agriculture and food systems; entrepreneurship and creative industries; green innovation and health; and innovation in education and skills development.',
       'The Guest of Honour was the Minister of Information and Communication Technology, Dr Shadric Namalomba. Representing TechNix Africa, I presented Msambizi, our AI-powered teaching and learning platform, which was named the overall winner of the day.',
-      'What began as a simple idea — that every student deserves timely, personalised support regardless of class size — stood out among many impressive innovations. Msambizi was conceived by Enock Samuel Mbewe, PhD, who leads its development with the TechNix Africa team.',
+      'What began as a simple idea — that every student deserves timely, personalised support regardless of class size — stood out among many impressive innovations. Msambizi was conceived by Enock Samuel Mbewe, PhD. I designed and built it from the ground up as lead engineer, with product and design decisions researched and made together as the TechNix Africa team.',
     ].join('\n\n'),
     images: [
       { url: img('technix-milestone-2'), caption: 'Receiving the Overall Winner award for Msambizi' },
@@ -102,10 +107,11 @@ export const msambiziProject = {
   subtitle: 'An AI-powered teaching and learning platform that extends the reach of educators — Ask · Learn · Excel.',
   category: 'AI & EdTech',
   duration: '2026',
+  role: 'Lead Engineer & Developer',
   description: 'AI teaching and learning platform for universities and colleges. Overall winner at MZUNI Open Innovation Day and Best Innovator at the Motion National Finals.',
   longDescription: '',
   overview:
-    'Msambizi, meaning “Teacher”, is a learning platform for universities and colleges developed by TechNix Africa. It gives students AI support after class while keeping that support within the course materials their educators approve. I’m one of the software developers on the team, and I presented Msambizi at Mzuzu University’s Open Innovation Day and the Motion National Finals, where it won both times.',
+    'Msambizi, meaning “Teacher”, is a learning platform for universities and colleges developed by TechNix Africa. It gives students AI support after class while keeping that support within the course materials their educators approve. The idea came from Enock Samuel Mbewe, PhD. As lead engineer, I designed and built the platform from the ground up — its architecture, interface and most of its features — with product and design decisions researched and made together as a team. I also presented Msambizi at Mzuzu University’s Open Innovation Day and the Motion National Finals, where it won both times.',
   problem:
     'Across many African institutions, high student-to-lecturer ratios make one-on-one support difficult. When one lecturer is responsible for hundreds of students, individual learning difficulties are hard to spot early, and gaps often only become clear during assessments or examinations.',
   solution: {

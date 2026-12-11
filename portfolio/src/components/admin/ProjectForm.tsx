@@ -40,6 +40,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
         subtitle: initialData.subtitle || '',
         category: initialData.category || 'Full-Stack Project',
         duration: initialData.duration || '',
+        role: initialData.role || '',
         description: initialData.description,
         longDescription: initialData.longDescription || '',
         technologies: initialData.technologies || [],
@@ -67,6 +68,7 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
       subtitle: '',
       category: 'Full-Stack Project',
       duration: '',
+      role: '',
       description: '',
       longDescription: '',
       technologies: [],
@@ -209,6 +211,19 @@ export function ProjectForm({ initialData, onSubmit, isLoading, onCancel }: Proj
                     <FormLabel>Duration</FormLabel>
                     <FormControl>
                       <Input placeholder="5 months development" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="role"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>My role</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Lead Engineer & Developer" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -6,6 +6,7 @@ export const projectSchema = z.object({
   subtitle: z.string().optional(),
   category: z.string().optional(),
   duration: z.string().optional(),
+  role: z.string().optional(),
   description: z.string().min(1, 'Description is required'),
   longDescription: z.string().optional(),
   technologies: z.array(z.string()).min(1, 'At least one technology is required'),

@@ -8,6 +8,7 @@ export interface IProject extends Document {
   subtitle: string;
   category: string;
   duration: string;
+  role?: string;
   description: string;
   longDescription: string;
   technologies: string[];
@@ -73,6 +74,7 @@ const ProjectSchema: Schema = new Schema(
     subtitle: { type: String, default: '' },
     category: { type: String, default: 'Full-Stack Project' },
     duration: { type: String, default: '' },
+    role: { type: String, default: '' },
     description: { type: String, required: true },
     longDescription: { type: String, default: '' },
     technologies: [{ type: String }],
