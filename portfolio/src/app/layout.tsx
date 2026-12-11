@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, DM_Sans, Playfair_Display } from 'next/font/google';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/sonner';
 import { site } from '@/lib/site';
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
           <Toaster />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
