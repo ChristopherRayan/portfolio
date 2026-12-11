@@ -103,7 +103,7 @@ export default async function HomePage() {
 
       <section id="services" className="border-t border-border bg-muted/40">
         <div className="container py-20 md:py-28">
-          <SectionHeader eyebrow="What I do" title="Where I can help" action={<TextLink href="/about">More about me</TextLink>} />
+          <SectionHeader eyebrow="What I do" title="Engineering & Innovation" action={<TextLink href="/about">More about me</TextLink>} />
           <ul className="grid gap-px overflow-hidden rounded-lg border border-border bg-border shadow-card sm:grid-cols-2 lg:grid-cols-3">
             {services.slice(0, 6).map(service => {
               const Icon = getIconComponent(service.icon);

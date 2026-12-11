@@ -3,10 +3,10 @@ import type { Profile, Service, Skill } from './types';
 
 export const profile: Profile = {
   name: 'Christopher Rayan Kuchawo',
-  title: 'Full Stack Web Developer',
+  title: 'Software Engineer & Technology Innovator',
   email: 'christopherayankuchawo@gmail.com',
   phone: '+265990018322',
-  location: 'Lilongwe, Malawi',
+  location: 'Malawi',
   bio: 'I build fast, accessible web applications with React, Next.js and Node.js, and bring a background in networking and cybersecurity to every project.',
   professionalSummary:
     'Software engineer trained across the full development lifecycle, from system design to deployment. My BSc in ICT at Mzuzu University covers software engineering, algorithms, distributed systems, AI, network security and database design. At the university’s ICT Directorate I built web applications on the MERN stack and kept the campus network running.',

@@ -2,8 +2,8 @@
 export const site = {
   name: 'Christopher Rayan Kuchawo',
   shortName: 'CRK',
-  role: 'Full Stack Developer',
+  role: 'Software Engineer & Technology Innovator',
   description:
-    'Full stack developer in Malawi building fast, accessible web applications with React, Next.js and Node.js, backed by a foundation in networking and security.',
+    'Award-winning software engineer in Malawi building products like Msambizi with React, Next.js and Node.js, backed by a foundation in networking and security.',
   url: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXTAUTH_URL || 'http://localhost:3000',
 } as const;
