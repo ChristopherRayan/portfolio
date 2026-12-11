@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function BlogPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const [{ category }, posts] = await Promise.all([searchParams, getPublicPosts()]);
-  const categories = [...new Set(posts.map(post => post.category).filter(Boolean))];
+  const categories = [...new Set(posts.map(post => post.category).filter((item): item is string => !!item))];
   const active = category && categories.includes(category) ? category : null;
   const shown = active ? posts.filter(post => post.category === active) : posts;
   const filterClass = (selected: boolean) => cn(
@@ -32,7 +32,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       )}
       {shown.length ? (
         <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {shown.map(post => <PostCard key={String(post._id)} post={post} />)}
+          {shown.map(post => <PostCard key={post.slug} post={post} />)}
         </div>
       ) : (
         <div className="rounded-lg border border-dashed border-border px-6 py-16 text-center">

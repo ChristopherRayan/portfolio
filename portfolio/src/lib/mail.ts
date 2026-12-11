@@ -21,12 +21,13 @@ interface EmailOptions {
   to: string;
   subject: string;
   html: string;
+  replyTo?: string;
 }
 
 /**
  * Core utility to send an email
  */
-export async function sendEmail({ to, subject, html }: EmailOptions) {
+export async function sendEmail({ to, subject, html, replyTo }: EmailOptions) {
   if (!GMAIL_EMAIL || !GMAIL_APP_PASSWORD) {
     console.error('Email credentials not configured');
     return { success: false, error: 'Email configuration missing' };
@@ -38,6 +39,7 @@ export async function sendEmail({ to, subject, html }: EmailOptions) {
       to,
       subject,
       html,
+      replyTo,
     });
     return { success: true, messageId: info.messageId };
   } catch (error) {
@@ -47,7 +49,7 @@ export async function sendEmail({ to, subject, html }: EmailOptions) {
 }
 
 /**
- * Send contact form notification to admin
+ * Email a contact form message to the site owner
  */
 export async function sendContactNotification(contactData: {
   name: string;
@@ -84,8 +86,9 @@ export async function sendContactNotification(contactData: {
 
   return sendEmail({
     to: GMAIL_EMAIL,
-    subject: `Portfolio Contact: ${escapeHtml(contactData.subject)}`,
+    subject: `Portfolio Contact: ${contactData.subject}`,
     html,
+    replyTo: contactData.email,
   });
 }
 

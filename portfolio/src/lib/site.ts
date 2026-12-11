@@ -1,5 +1,4 @@
-// Site-wide identity. Profile content (bio, photo, links) is managed in the admin;
-// these values cover metadata and fallbacks when the CMS is unavailable.
+// Site-wide identity used for metadata. Profile content (bio, photo, links) lives in src/content/profile.ts.
 export const site = {
   name: 'Christopher Rayan Kuchawo',
   shortName: 'CRK',

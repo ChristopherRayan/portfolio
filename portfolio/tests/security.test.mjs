@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectUploadType, MAX_UPLOAD_BYTES, readUploadForm } from '../src/lib/uploads.ts';
 import { rateLimit } from '../src/lib/rateLimit.ts';
 import { sanitizeArticle } from '../src/lib/sanitize.ts';
 import { contactSchema } from '../src/lib/validations.ts';
@@ -12,36 +11,20 @@ test('article HTML keeps formatting but removes executable content and unsafe li
   assert.doesNotMatch(html, /<script|onerror|javascript:|<iframe/);
 });
 
-test('uploads identify real content, rejecting disguised executable files', () => {
-  assert.equal(detectUploadType(Buffer.from('<svg onload="alert(1)">')), null);
-  assert.equal(detectUploadType(Buffer.from('MZ-executable')), null);
-  assert.equal(detectUploadType(Buffer.from('%PDF-1.7')).ext, 'pdf');
-  assert.equal(detectUploadType(Uint8Array.of(0xff, 0xd8, 0xff)).mime, 'image/jpeg');
-  assert.equal(detectUploadType(Uint8Array.of(0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a)).ext, 'png');
-});
-
-test('upload body cap applies even without a trusted Content-Length', async () => {
-  const request = new Request('http://localhost/upload', {
-    method: 'POST', headers: { 'content-type': 'multipart/form-data; boundary=test' },
-    body: new Uint8Array(MAX_UPLOAD_BYTES + 64 * 1024 + 1),
-  });
-  assert.equal(await readUploadForm(request), null);
-});
-
-test('route rate limits do not let analytics consume the contact allowance', async () => {
+test('rate limits are scoped per route and per visitor', async () => {
   const headers = new Headers({ 'x-forwarded-for': '192.0.2.5, 10.0.0.1' });
-  const analytics = { headers, nextUrl: { pathname: '/api/analytics' } };
+  const other = { headers, nextUrl: { pathname: '/api/other' } };
   const contact = { headers, nextUrl: { pathname: '/api/contact' } };
-  assert.equal((await rateLimit(analytics, 1)).success, true);
-  assert.equal((await rateLimit(analytics, 1)).success, false);
+  assert.equal((await rateLimit(other, 1)).success, true);
+  assert.equal((await rateLimit(other, 1)).success, false);
   assert.equal((await rateLimit(contact, 1)).success, true);
   assert.equal((await rateLimit(contact, 1)).success, false);
 });
 
-test('contact messages reject public, arbitrary, and excess attachment URLs', () => {
+test('contact messages require every field and a meaningful message', () => {
   const base = { name: 'Test', email: 'test@example.com', subject: 'Test', message: 'A valid message for testing.' };
-  const attachment = { url: '/api/attachments/12345678-1234-1234-1234-123456789abc.pdf', name: 'brief.pdf' };
-  assert.equal(contactSchema.safeParse({ ...base, attachments: [attachment] }).success, true);
-  assert.equal(contactSchema.safeParse({ ...base, attachments: [{ ...attachment, url: 'https://other-site.example/file.pdf' }] }).success, false);
-  assert.equal(contactSchema.safeParse({ ...base, attachments: Array(6).fill(attachment) }).success, false);
+  assert.equal(contactSchema.safeParse(base).success, true);
+  assert.equal(contactSchema.safeParse({ ...base, email: 'not-an-email' }).success, false);
+  assert.equal(contactSchema.safeParse({ ...base, message: 'short' }).success, false);
+  assert.equal(contactSchema.safeParse({ ...base, name: '   ' }).success, false);
 });

@@ -34,7 +34,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       )}
       {shown.length ? (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">
-          {shown.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index < 3} badge={badges[project.slug]} />)}
+          {shown.map((project, index) => <ProjectCard key={project.slug} project={project} priority={index < 3} badge={badges[project.slug]} />)}
         </div>
       ) : (
         <div className="rounded-lg border border-dashed border-border px-6 py-16 text-center">

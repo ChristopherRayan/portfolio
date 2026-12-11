@@ -17,7 +17,7 @@ import {
 import { toast } from 'sonner';
 import { useSearchParams } from 'next/navigation';
 
-import { Paperclip, X, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { contactSchema } from '@/lib/validations';
 
 // Use shared schema
@@ -25,7 +25,6 @@ const formSchema = contactSchema;
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
   const searchParams = useSearchParams();
 
   const form = useForm<z.input<typeof formSchema>, unknown, z.output<typeof formSchema>>({
@@ -35,7 +34,6 @@ export function ContactForm() {
       email: '',
       subject: '',
       message: '',
-      attachments: [],
     },
   });
 
@@ -56,61 +54,6 @@ export function ContactForm() {
       }
     }
   }, [searchParams, form]);
-
-  const attachments = form.watch('attachments') || [];
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files) return;
-
-    if (attachments.length + files.length > 5) {
-      toast.error('You can only attach up to 5 files');
-      e.target.value = '';
-      return;
-    }
-
-    const allowedTypes = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/gif']);
-    if (Array.from(files).some(file => file.size > 10 * 1024 * 1024 || !allowedTypes.has(file.type))) {
-      toast.error('Choose a PDF, JPEG, PNG, WebP, or GIF no larger than 10 MB.');
-      e.target.value = '';
-      return;
-    }
-    setIsUploading(true);
-    const newAttachments = [...attachments];
-
-    for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const formData = new FormData();
-        formData.append('file', file);
-
-        try {
-            const res = await fetch('/api/upload', {
-                method: 'POST',
-                body: formData,
-            });
-
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.error || 'Upload failed');
-            newAttachments.push({
-                url: data.secure_url,
-                name: file.name
-            });
-        } catch (error) {
-            toast.error(error instanceof Error ? error.message : `Failed to upload ${file.name}`);
-        }
-    }
-
-    form.setValue('attachments', newAttachments);
-    setIsUploading(false);
-    // Reset file input
-    e.target.value = '';
-  };
-
-  const removeAttachment = (index: number) => {
-    const newAttachments = [...attachments];
-    newAttachments.splice(index, 1);
-    form.setValue('attachments', newAttachments);
-  };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
@@ -138,7 +81,7 @@ export function ContactForm() {
   return (
     <div className="rounded-lg border border-border bg-card shadow-card p-6 sm:p-8">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} aria-busy={isSubmitting || isUploading} className="space-y-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} aria-busy={isSubmitting} className="space-y-6">
               <FormField
                 control={form.control}
                 name="name"
@@ -196,56 +139,7 @@ export function ContactForm() {
                 )}
               />
 
-              <div className="space-y-4">
-                <FormLabel className="flex items-center gap-2">
-                  <Paperclip className="h-4 w-4" />
-                  Attachments (optional, up to 5)
-                </FormLabel>
-
-                <p id="attachment-help" className="text-xs leading-relaxed text-muted-foreground">PDF, JPEG, PNG, WebP or GIF. Up to 10 MB per file.</p>
-                <div className="flex flex-wrap gap-2">
-                    {attachments.map((file, index) => (
-                        <div key={index} className="flex items-center gap-2 bg-muted/50 px-3 py-1 rounded-full text-xs border">
-                            <span className="truncate max-w-[150px]">{file.name}</span>
-                            <button
-                                type="button"
-                                onClick={() => removeAttachment(index)}
-                                className="text-muted-foreground hover:text-destructive transition-colors"
-                                aria-label={`Remove ${file.name}`}
-                            >
-                                <X className="h-3 w-3" />
-                            </button>
-                        </div>
-                    ))}
-                    {attachments.length < 5 && (
-                        <div className="relative">
-                            <Input
-                                type="file"
-                                multiple
-                                onChange={handleFileChange}
-                                className="sr-only peer"
-                                aria-describedby="attachment-help"
-                                id="file-upload"
-                                accept=".pdf,.jpg,.jpeg,.png,.webp,.gif"
-                                disabled={isUploading}
-                            />
-                            <label
-                                htmlFor="file-upload"
-                                className="flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1 rounded-full text-xs border border-primary/20 cursor-pointer transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-4"
-                            >
-                                {isUploading ? (
-                                    <Loader2 className="h-3 w-3 animate-spin" />
-                                ) : (
-                                    <Paperclip className="h-3 w-3" />
-                                )}
-                                {isUploading ? 'Uploading...' : 'Add File'}
-                            </label>
-                        </div>
-                    )}
-                </div>
-              </div>
-
-              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || isUploading}>
+              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                 {isSubmitting ? <><Loader2 className="animate-spin" aria-hidden="true" />Sending…</> : 'Send message'}
               </Button>
             </form>

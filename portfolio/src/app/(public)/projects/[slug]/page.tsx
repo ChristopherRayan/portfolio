@@ -7,6 +7,11 @@ import { PhotoGallery } from '@/components/public/PhotoGallery';
 import { getAchievementsForProject, getPublicProject, getPublicProjects } from '@/lib/public-data';
 import { MediaFrame } from '@/components/public/MediaFrame';
 
+// Pre-render every page at build time.
+export async function generateStaticParams() {
+  return (await getPublicProjects()).map(project => ({ slug: project.slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getPublicProject(slug);
@@ -200,7 +205,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </Section>
         )}
-        {!!project.security?.length && <Section title="Security"><Items items={project.security} /></Section>}
         {!!(project.outcome?.whatWorks?.length || project.outcome?.learnings?.length || project.outcome?.improvements?.length) && (
           <Section title="Outcome">
             <div className="grid gap-8 sm:grid-cols-3">

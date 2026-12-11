@@ -1,8 +1,7 @@
-// Content shown when the CMS is unconfigured or unreachable. Everything here comes from
-// the owner's existing portfolio and resume: no invented clients, metrics, or links.
-// Once MongoDB is connected, the admin-managed content replaces these values.
+// Your profile: the About page, hero, footer and contact details all read from here.
+import type { Profile, Service, Skill } from './types';
 
-export const defaultProfile = {
+export const profile: Profile = {
   name: 'Christopher Rayan Kuchawo',
   title: 'Full Stack Web Developer',
   email: 'christopherayankuchawo@gmail.com',
@@ -14,7 +13,8 @@ export const defaultProfile = {
   profileImageUrl: '/uploads/1774367687741-eesddq3rajr.png',
   heroImageUrl: '/uploads/1774367687741-eesddq3rajr.png',
   cvUrl: '/uploads/1774367716930-cmlgcjdwl9d.pdf',
-  socialLinks: {} as Record<string, string | undefined>,
+  // Add your profile links, e.g. linkedin: 'https://www.linkedin.com/in/…'
+  socialLinks: {},
   experience: [
     {
       role: 'Junior Software Engineer (Intern)',
@@ -53,7 +53,7 @@ export const defaultProfile = {
   ],
 };
 
-export const defaultSkills = [
+export const skills: Skill[] = [
   { name: 'React', category: 'Frontend Development' },
   { name: 'Next.js', category: 'Frontend Development' },
   { name: 'Node.js', category: 'Backend Development' },
@@ -65,32 +65,8 @@ export const defaultSkills = [
   { name: 'Adobe Photoshop', category: 'Design & Multimedia' },
 ];
 
-export const defaultServices = [
-  { _id: 'svc-web', title: 'Web applications', shortDesc: 'Full stack products built with React, Next.js and Node.js — responsive, accessible and fast.', icon: 'Code' },
-  { _id: 'svc-network', title: 'Networks & infrastructure', shortDesc: 'Setting up, monitoring and troubleshooting networks so systems stay available.', icon: 'Server' },
-  { _id: 'svc-security', title: 'Security reviews', shortDesc: 'Practical hardening and testing of web applications against common threats.', icon: 'Shield' },
-];
-
-import { msambiziProject } from '@/content/recognition';
-import { cabesProject } from '@/content/projects';
-
-export const localProjects = [
-  msambiziProject,
-  cabesProject,
-  {
-    _id: 'local-fashion-connect', title: 'Fashion Connect', slug: 'fashion-connect',
-    subtitle: 'Fashion on the web', category: 'Web Development', duration: '',
-    description: 'A fashion website built with React, Node.js, and MongoDB.',
-    longDescription: 'Fashion Connect brings fashion content into a web interface. The original project artwork is shown here.',
-    technologies: ['React', 'Node.js', 'MongoDB'],
-    imageUrl: '/uploads/1767103343706-kq75i3txti.png', featured: true, order: 2,
-  },
-  {
-    _id: 'local-ebenezer-poster', title: 'Ebenezer Poster', slug: 'ebenezer-poster',
-    subtitle: 'Visual communication', category: 'Graphic Design', duration: '',
-    description: 'Promotional poster design created in Adobe Photoshop.',
-    longDescription: 'A poster design exploring typography, visual hierarchy, and composition. View the original artwork below.',
-    technologies: ['Adobe Photoshop'],
-    imageUrl: '/uploads/1767102939446-b6cgds98d3f.jpg', featured: false, order: 3,
-  },
+export const services: Service[] = [
+  { title: 'Web applications', shortDesc: 'Full stack products built with React, Next.js and Node.js — responsive, accessible and fast.', icon: 'Code' },
+  { title: 'Networks & infrastructure', shortDesc: 'Setting up, monitoring and troubleshooting networks so systems stay available.', icon: 'Server' },
+  { title: 'Security reviews', shortDesc: 'Practical hardening and testing of web applications against common threats.', icon: 'Shield' },
 ];

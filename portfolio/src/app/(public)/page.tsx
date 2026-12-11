@@ -80,7 +80,7 @@ export default async function HomePage() {
             action={<TextLink href="/projects">All projects</TextLink>}
           />
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:gap-6">
-            {projects.map((project, index) => <ProjectCard key={String(project._id)} project={project} priority={index === 0} badge={badges[project.slug]} />)}
+            {projects.map((project, index) => <ProjectCard key={project.slug} project={project} priority={index === 0} badge={badges[project.slug]} />)}
           </div>
         </div>
       </section>
@@ -108,7 +108,7 @@ export default async function HomePage() {
             {services.slice(0, 6).map(service => {
               const Icon = getIconComponent(service.icon);
               return (
-                <li key={service._id} className="bg-card p-7">
+                <li key={service.title} className="bg-card p-7">
                   <Icon aria-hidden="true" className="h-5 w-5 text-primary" />
                   <h3 className="mt-5 text-lg font-semibold tracking-tight">{service.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{service.shortDesc}</p>
@@ -124,7 +124,7 @@ export default async function HomePage() {
           <div className="container py-20 md:py-28">
             <SectionHeader eyebrow="Writing" title="Notes from the work" action={<TextLink href="/blog">All articles</TextLink>} />
             <div className="grid gap-10 md:grid-cols-3">
-              {posts.slice(0, 3).map(post => <PostCard key={String(post._id)} post={post} />)}
+              {posts.slice(0, 3).map(post => <PostCard key={post.slug} post={post} />)}
             </div>
           </div>
         </section>

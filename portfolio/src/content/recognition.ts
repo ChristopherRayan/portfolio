@@ -1,14 +1,14 @@
-// Recognition and the Msambizi project, compiled from public coverage:
-// Mzuzu University and TechNix Africa LinkedIn posts, MBC and Find More Africa reports.
-// Used both by `npm run seed:recognition` and as the fallback when the CMS is unavailable.
+// Awards, events and milestones, newest first is not required: the site sorts by date.
+// To add one: copy an entry, give it a unique slug, and put its photos in
+// public/uploads/achievements/. Sources link to public coverage.
+import type { Achievement } from './types';
 
 const img = (name: string) => `/uploads/achievements/${name}.jpg`;
 
-export const recognition = [
+export const recognition: Achievement[] = [
   {
-    _id: 'local-best-innovator-2026',
     slug: 'best-innovator-motion-national-finals-2026',
-    kind: 'award' as const,
+    kind: 'award',
     title: 'Best Innovator at the Motion National Finals',
     award: 'Best Innovator — first place, innovation category',
     event: 'Motion National Debate Championship 2026',
@@ -37,9 +37,8 @@ export const recognition = [
     ],
   },
   {
-    _id: 'local-tnm-ai-summit-2026',
     slug: 'tnm-ai-summit-2026',
-    kind: 'event' as const,
+    kind: 'event',
     title: 'Exhibitor at the TNM Malawi AI Summit 2026',
     award: 'Exhibitor',
     event: 'TNM Malawi AI Summit 2026',
@@ -66,9 +65,8 @@ export const recognition = [
     ],
   },
   {
-    _id: 'local-open-innovation-day-2026',
     slug: 'overall-winner-mzuni-open-innovation-day-2026',
-    kind: 'award' as const,
+    kind: 'award',
     title: 'Overall Winner, Mzuzu University Open Innovation Day',
     award: 'Overall Winner',
     event: 'Mzuzu University Open Innovation Day 2026',
@@ -99,46 +97,3 @@ export const recognition = [
     ],
   },
 ];
-
-export const msambiziProject = {
-  _id: 'local-msambizi',
-  title: 'Msambizi',
-  slug: 'msambizi',
-  subtitle: 'An AI-powered teaching and learning platform that extends the reach of educators — Ask · Learn · Excel.',
-  category: 'AI & EdTech',
-  duration: '2026',
-  role: 'Lead Engineer & Developer',
-  description: 'AI teaching and learning platform for universities and colleges. Overall winner at MZUNI Open Innovation Day and Best Innovator at the Motion National Finals.',
-  longDescription: '',
-  overview:
-    'Msambizi, meaning “Teacher”, is a learning platform for universities and colleges developed by TechNix Africa. It gives students AI support after class while keeping that support within the course materials their educators approve. The idea came from Enock Samuel Mbewe, PhD. As lead engineer, I designed and built the platform from the ground up — its architecture, interface and most of its features — with product and design decisions researched and made together as a team. I also presented Msambizi at Mzuzu University’s Open Innovation Day and the Motion National Finals, where it won both times.',
-  problem:
-    'Across many African institutions, high student-to-lecturer ratios make one-on-one support difficult. When one lecturer is responsible for hundreds of students, individual learning difficulties are hard to spot early, and gaps often only become clear during assessments or examinations.',
-  solution: {
-    description:
-      'Msambizi brings educator-guided learning to every student. It combines curriculum-grounded tutoring with responsible AI guardrails, academic integrity tools, progress tracking and learning analytics, so lecturers can identify learning gaps and respond sooner — without replacing the essential role of a teacher.',
-    coreLogic: '',
-  },
-  features: [
-    { title: '24/7 AI tutoring', description: 'Students get help any time, grounded in the course materials their educators approve.' },
-    { title: 'Familiar voice and video', description: 'Learning support delivered through a familiar voice and video experience.' },
-    { title: 'Self-assessment and instant feedback', description: 'Students check their understanding and get feedback straight away.' },
-    { title: 'AI guardrails and academic integrity', description: 'Responsible limits keep AI support educational rather than doing the work for students.' },
-    { title: 'Auto-proctoring', description: 'Supervision for lecturer-assigned assessments.' },
-    { title: 'Teaching resources for educators', description: 'AI-assisted creation of slides, explainer videos and mind maps, plus learning analytics to spot gaps early.' },
-  ],
-  technologies: ['Artificial intelligence', 'Learning analytics', 'Web platform'],
-  imageUrl: '/uploads/projects/msambizi-home.jpg',
-  liveUrl: 'https://msambizi.africa',
-  githubUrl: '',
-  featured: true,
-  order: 0,
-  screenshots: {
-    'How it works: from class to independent study': '/uploads/projects/msambizi-how-it-works.jpg',
-    'The academic approach': '/uploads/projects/msambizi-approach.jpg',
-    'Free presentation offer for institutions': '/uploads/projects/msambizi-presentation.jpg',
-    'Questions institutions should ask': '/uploads/projects/msambizi-institutions.jpg',
-    'Sign in to the Msambizi workspace': '/uploads/projects/msambizi-sign-in.jpg',
-    'Request a presentation': '/uploads/projects/msambizi-contact.jpg',
-  },
-};

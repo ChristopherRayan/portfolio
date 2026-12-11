@@ -5,7 +5,12 @@ import { format } from 'date-fns';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PhotoGallery } from '@/components/public/PhotoGallery';
-import { getPublicAchievement, getPublicProject } from '@/lib/public-data';
+import { getPublicAchievement, getPublicProject, getPublicAchievements } from '@/lib/public-data';
+
+// Pre-render every page at build time.
+export async function generateStaticParams() {
+  return (await getPublicAchievements()).map(item => ({ slug: item.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

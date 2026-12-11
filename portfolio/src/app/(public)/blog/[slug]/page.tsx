@@ -7,7 +7,12 @@ import { format } from 'date-fns';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ArticleBody, ShareActions } from '@/components/public/ArticleBody';
 import { PostCard } from '@/components/public/ui';
-import { getPublicPost, getRelatedPosts } from '@/lib/public-data';
+import { getPublicPost, getRelatedPosts, getPublicPosts } from '@/lib/public-data';
+
+// Pre-render every page at build time.
+export async function generateStaticParams() {
+  return (await getPublicPosts()).map(post => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -18,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { title: post.title, description: post.excerpt, type: 'article', images, publishedTime: post.createdAt ? new Date(post.createdAt).toISOString() : undefined },
+    openGraph: { title: post.title, description: post.excerpt, type: 'article', images, publishedTime: post.date || undefined },
     twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt, images: images?.map(image => image.url) },
   };
 }
@@ -28,7 +33,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const post = await getPublicPost(slug);
   if (!post) notFound();
   const related = await getRelatedPosts(post);
-  const words = post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const words = (post.content || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / 220));
 
   return (
@@ -40,7 +45,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <header className="mt-8 max-w-5xl">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
             <span className="text-primary">{post.category}</span>
-            {post.createdAt && <time dateTime={new Date(post.createdAt).toISOString()}>{format(new Date(post.createdAt), 'MMMM d, yyyy')}</time>}
+            {post.date && <time dateTime={post.date}>{format(new Date(post.date), 'MMMM d, yyyy')}</time>}
             <span>{minutes} min read</span>
           </p>
           <h1 className="mt-4 text-[clamp(2.25rem,4.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.01em]">{post.title}</h1>
@@ -56,7 +61,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <div className="container mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 2xl:gap-24">
         <div className="min-w-0">
-        <ArticleBody html={post.content} />
+        <ArticleBody html={post.content || ''} />
         <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
           {!!post.tags?.length && (
             <ul className="flex flex-wrap gap-2" aria-label="Tags">
@@ -78,7 +83,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <aside className="container mt-24" aria-labelledby="related-heading">
           <h2 id="related-heading" className="eyebrow mb-2">Keep reading</h2>
           <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
-            {related.map(item => <PostCard key={String(item._id)} post={item} />)}
+            {related.map(item => <PostCard key={item.slug} post={item} />)}
           </div>
         </aside>
       )}

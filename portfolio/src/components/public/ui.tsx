@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Award, Github, Linkedin, Facebook, Instagram, Mail } from 'lucide-react';
 import { MediaFrame } from '@/components/public/MediaFrame';
 import { format } from 'date-fns';
-import type { IProject } from '@/models/Project';
-import type { IBlog } from '@/models/Blog';
+import type { Post, Project } from '@/content/types';
 import { cn } from '@/lib/utils';
 
 export function SectionHeader({ eyebrow, title, description, action, as: Heading = 'h2', className }: {
@@ -35,8 +34,8 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
   );
 }
 
-export function ProjectCard({ project, priority = false, badge }: { project: IProject; priority?: boolean; badge?: string }) {
-  const href = `/projects/${project.slug || project._id}`;
+export function ProjectCard({ project, priority = false, badge }: { project: Project; priority?: boolean; badge?: string }) {
+  const href = `/projects/${project.slug}`;
   const tech = project.technologies || [];
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 shadow-card hover:shadow-card-hover">
@@ -75,12 +74,12 @@ export function ProjectCard({ project, priority = false, badge }: { project: IPr
   );
 }
 
-export function PostCard({ post }: { post: IBlog }) {
+export function PostCard({ post }: { post: Post }) {
   return (
     <article className="group relative flex flex-col border-t border-border pt-6">
       <div className="flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
         <span className="text-primary">{post.category}</span>
-        {post.createdAt && <time dateTime={new Date(post.createdAt).toISOString()}>{format(new Date(post.createdAt), 'MMM d, yyyy')}</time>}
+        {post.date && <time dateTime={post.date}>{format(new Date(post.date), 'MMM d, yyyy')}</time>}
       </div>
       <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight">
         <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-primary">{post.title}</Link>
