@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {project.imageUrl && (
         <div className="container mt-10 md:mt-12">
-          <MediaFrame src={project.imageUrl} alt={`${project.title} preview`} preload zoom={false} sizes="100vw" className="aspect-[16/10] max-h-[min(72vh,620px)] w-full rounded-3xl border border-border sm:aspect-[16/9] xl:aspect-[21/9]" imageClassName="p-4 sm:p-8" />
+          <MediaFrame src={project.imageUrl} alt={`${project.title} preview`} preload zoom={false} sizes="100vw" className="mx-auto aspect-[16/10] w-full max-w-[1400px] rounded-2xl border border-border shadow-xl shadow-black/5 sm:rounded-3xl" />
         </div>
       )}
 
@@ -178,7 +178,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <Items items={architecture.map(([key, value]) => ({ title: architectureLabels[key] || key, description: value as string }))} />
           </Section>
         )}
-        {gallery.length > 0 && <Section title="Gallery"><PhotoGallery photos={gallery.map(([caption, url]) => ({ url, caption }))} /></Section>}
+        {gallery.length > 0 && <Section title="Gallery"><PhotoGallery aspect="aspect-[16/10]" photos={gallery.map(([caption, url]) => ({ url, caption }))} /></Section>}
         {!!(project.yourRole?.frontend?.length || project.yourRole?.backend?.length || project.yourRole?.deployment?.length) && (
           <Section title="My role">
             <div className="grid gap-8 sm:grid-cols-3">

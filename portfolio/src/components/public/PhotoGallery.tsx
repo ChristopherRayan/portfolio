@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 type Photo = { url: string; caption?: string };
 
 /** Responsive photo grid; each photo opens in a keyboard-navigable lightbox. */
-export function PhotoGallery({ photos, className }: { photos: Photo[]; className?: string }) {
+export function PhotoGallery({ photos, className, aspect = 'aspect-[4/3]' }: { photos: Photo[]; className?: string; aspect?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
 
@@ -50,7 +50,7 @@ export function PhotoGallery({ photos, className }: { photos: Photo[]; className
               <button
                 type="button"
                 onClick={() => open(i)}
-                className={cn('group relative block w-full overflow-hidden rounded-lg border border-border bg-muted', featured ? 'aspect-[4/3] sm:aspect-auto sm:h-full' : 'aspect-[4/3]')}
+                className={cn('group relative block w-full overflow-hidden rounded-lg border border-border bg-muted', featured ? cn(aspect, 'sm:aspect-auto sm:h-full') : aspect)}
                 aria-label={`View photo: ${photo.caption || `photo ${i + 1}`}`}
               >
                 <MediaFrame
